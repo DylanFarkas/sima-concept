@@ -74,7 +74,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       transition:
-        background-size 750ms var(--sd-ease2),
+        background-size 900ms var(--sd-ease2),
         -webkit-text-stroke-color 450ms ease;
     }
 
@@ -108,13 +108,13 @@
     }
 
     /* Foto: cortina con profundidad. La nueva entra en la direccion del
-       movimiento en la lista (bajar: desde abajo; subir: desde arriba), con un
-       borde arena delante del corte y la foto asentandose desde un zoom leve.
-       La anterior queda debajo, se desplaza y se oscurece. */
+       movimiento en la lista (bajar: desde abajo; subir: desde arriba) y se
+       asienta desde un zoom leve. La anterior queda debajo, se desplaza y se
+       oscurece. Curvas suaves y largas para que el cambio sea fluido. */
     .sima-disciplinas__pic {
-      --sd-curtain: cubic-bezier(0.77, 0, 0.18, 1);
-      --sd-settle: cubic-bezier(0.16, 1, 0.3, 1);
-      --sd-dur: 1050ms;
+      --sd-curtain: cubic-bezier(0.65, 0, 0.35, 1);
+      --sd-settle: cubic-bezier(0.22, 1, 0.36, 1);
+      --sd-dur: 1300ms;
       position: relative;
       display: block;
       aspect-ratio: 4 / 5;
@@ -127,7 +127,6 @@
       inset: 0;
       z-index: 0;
       overflow: hidden;
-      background: #bcb1a6;
       visibility: hidden;
     }
 
@@ -136,13 +135,14 @@
       visibility: visible;
       clip-path: inset(0 0 0 0);
       transition: clip-path var(--sd-dur) var(--sd-curtain);
+      will-change: clip-path;
     }
 
     .sima-disciplinas__slide.is-leaving {
       z-index: 1;
       visibility: visible;
       clip-path: inset(0 0 0 0);
-      transition: clip-path 500ms var(--sd-curtain);
+      transition: clip-path 600ms var(--sd-curtain);
     }
 
     .sima-disciplinas__slide::after {
@@ -155,7 +155,7 @@
     }
 
     .sima-disciplinas__slide.is-leaving::after {
-      opacity: 0.55;
+      opacity: 0.45;
       transition: opacity var(--sd-dur) var(--sd-curtain);
     }
 
@@ -167,24 +167,21 @@
       object-fit: cover;
       object-position: var(--sd-pos-m, var(--sd-pos, center));
       transform: none;
-      clip-path: inset(0 0 0 0);
     }
 
     .sima-disciplinas__slide.is-active .sima-disciplinas__media {
-      transition:
-        transform 1500ms var(--sd-settle),
-        clip-path var(--sd-dur) var(--sd-curtain) 28ms;
+      transition: transform 1900ms var(--sd-settle);
+      will-change: transform;
     }
 
     .sima-disciplinas__slide.is-leaving .sima-disciplinas__media {
-      transform: translateY(-6%) scale(1.06);
-      transition:
-        transform var(--sd-dur) var(--sd-curtain),
-        clip-path 500ms var(--sd-curtain);
+      transform: translateY(-4%) scale(1.04);
+      transition: transform var(--sd-dur) var(--sd-curtain);
+      will-change: transform;
     }
 
     .sima-disciplinas__slide.is-leaving.from-top .sima-disciplinas__media {
-      transform: translateY(6%) scale(1.06);
+      transform: translateY(4%) scale(1.04);
     }
 
     /* Punto de partida de la foto que entra (sin transicion). */
@@ -200,8 +197,7 @@
     }
 
     .sima-disciplinas__slide.is-entering .sima-disciplinas__media {
-      transform: translateY(12%) scale(1.16);
-      clip-path: inset(100% 0 0 0);
+      transform: translateY(8%) scale(1.1);
     }
 
     .sima-disciplinas__slide.is-entering.from-top {
@@ -209,8 +205,7 @@
     }
 
     .sima-disciplinas__slide.is-entering.from-top .sima-disciplinas__media {
-      transform: translateY(-12%) scale(1.16);
-      clip-path: inset(0 0 100% 0);
+      transform: translateY(-8%) scale(1.1);
     }
 
     @media screen and (min-width: 750px) {
@@ -401,7 +396,7 @@
               this.slides.forEach((s) => {
                 if (s !== next) s.className = base;
               });
-            }, 1600);
+            }, 2000);
           }
 
           /* En celular, la fila de pestanas acompana a la elegida. */
