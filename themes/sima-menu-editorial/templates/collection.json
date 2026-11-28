@@ -753,7 +753,10 @@
             "product_2": "conjunto-corto-algodon-nike",
             "product_3": "conjunto-deportivo-dri-fit-nike-1",
             "product_4": "camiseta-dri-fit-nike",
-            "product_5": "pantaloneta-nike-dri-fit"
+            "product_5": "pantaloneta-nike-dri-fit",
+            "product_6": "camiseta-dri-fit-adidas-2",
+            "product_7": "camiseta-dri-fit-nike-2",
+            "product_8": "conjunto-dri-fit-sisa"
           }
         },
         "mujer": {
@@ -765,7 +768,10 @@
             "product_2": "chaqueta-dri-fit",
             "product_3": "sudadera-fit",
             "product_4": "basics-leggins",
-            "product_5": "enterizo-vitalia"
+            "product_5": "enterizo-vitalia",
+            "product_6": "vestido-yoga-rose",
+            "product_7": "enterizo-eva",
+            "product_8": "camiseta-dri-fit-adidas-1"
           }
         },
         "zapatos": {
@@ -777,7 +783,10 @@
             "product_2": "salomon-hombre",
             "product_3": "adidas-adizero-dropset-hombre",
             "product_4": "hoka-hombre",
-            "product_5": "adidas-adizero-mujer"
+            "product_5": "adidas-adizero-mujer",
+            "product_6": "nike-air-max-90-hombre",
+            "product_7": "nike-zegama",
+            "product_8": "nike-kyrie-irving"
           }
         }
       },
