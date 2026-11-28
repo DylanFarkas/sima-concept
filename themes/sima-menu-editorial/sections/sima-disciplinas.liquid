@@ -26,10 +26,112 @@
       text-transform: uppercase;
     }
 
+    /* Celular: carrusel de fotos. El indice y la foto grande son solo de
+       computador. */
     .sima-disciplinas__grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1rem;
+      display: none;
+    }
+
+    .sima-disciplinas__rail {
+      display: flex;
+      gap: 0.5rem;
+      margin: 0 calc(var(--page-margin, 1.25rem) * -1);
+      padding: 0 var(--page-margin, 1.25rem);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--page-margin, 1.25rem);
+      scrollbar-width: none;
+      list-style: none;
+      overscroll-behavior-x: contain;
+    }
+
+    .sima-disciplinas__rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sima-disciplinas__card-item {
+      flex: 0 0 82%;
+      min-width: 0;
+      scroll-snap-align: start;
+    }
+
+    .sima-disciplinas__card {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #1a1a1a;
+      color: #fff;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sima-disciplinas__card:focus {
+      outline: none;
+    }
+
+    .sima-disciplinas__card:focus-visible {
+      box-shadow: inset 0 0 0 2px #fff;
+    }
+
+    .sima-disciplinas__card .sima-disciplinas__card-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: var(--sd-pos-m, var(--sd-pos, center));
+    }
+
+    .sima-disciplinas__card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0) 38%);
+      pointer-events: none;
+    }
+
+    .sima-disciplinas__card-name {
+      position: absolute;
+      bottom: 0.9rem;
+      left: 1rem;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.4rem;
+      font-family: var(--font-heading--family);
+      font-size: clamp(2.25rem, 10vw, 3rem);
+      font-weight: 700;
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+
+    .sima-disciplinas__card-count {
+      margin-top: 0.2rem;
+      color: rgb(255 255 255 / 0.75);
+      font-family: var(--font-body--family);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+    }
+
+    /* Avance del carrusel: una linea fina con un tramo blanco. */
+    .sima-disciplinas__progress {
+      position: relative;
+      height: 1px;
+      margin-top: 1.25rem;
+      overflow: hidden;
+      background: rgb(255 255 255 / 0.18);
+    }
+
+    .sima-disciplinas__progress span {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: calc(100% / var(--sd-n, 5));
+      height: 100%;
+      background: #fff;
+      transform: translateX(calc(var(--sd-p, 0) * (var(--sd-n, 5) - 1) * 100%));
     }
 
     /* Indice: en celular, una fila de pestanas que se desliza. */
@@ -163,7 +265,12 @@
         font-size: 0.8125rem;
       }
 
+      .sima-disciplinas__rail-wrap {
+        display: none;
+      }
+
       .sima-disciplinas__grid {
+        display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
         gap: 3rem;
         align-items: stretch;
@@ -274,6 +381,62 @@
 
       </a>
     </div>
+
+    <div class="sima-disciplinas__rail-wrap">
+      <ul class="sima-disciplinas__rail" role="list" data-sd-rail>
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign sima_label = block.settings.label | default: 'Disciplina'
+            assign sima_value = block.settings.filter_value | default: sima_label | url_encode
+            assign sima_url = block.settings.link
+            if sima_url == blank and block.settings.count_collection != blank
+              assign sima_url = block.settings.count_collection.url
+            endif
+            if sima_url == blank
+              assign sima_url = collection.url | append: '?filter.p.m.custom.disciplina=' | append: sima_value
+            endif
+            assign sima_count = 0
+            if block.settings.count_collection != blank
+              assign sima_count = block.settings.count_collection.products_count
+            endif
+            assign sima_style = ''
+            if block.settings.image_position != blank
+              assign sima_style = '--sd-pos: ' | append: block.settings.image_position | append: ';'
+            endif
+            if block.settings.image_position_mobile != blank
+              assign sima_style = sima_style | append: '--sd-pos-m: ' | append: block.settings.image_position_mobile | append: ';'
+            endif
+          -%}
+          <li class="sima-disciplinas__card-item">
+            <a
+              class="sima-disciplinas__card"
+              href="{{ sima_url }}"
+              {% if sima_style != blank %}style="{{ sima_style }}"{% endif %}
+            >
+              {%- if block.settings.image != blank -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 1200
+                  | image_tag:
+                    class: 'sima-disciplinas__card-media',
+                    widths: '360, 540, 720, 900, 1200',
+                    sizes: '82vw',
+                    loading: 'lazy',
+                    alt: ''
+                }}
+              {%- endif -%}
+              <span class="sima-disciplinas__card-name">
+                {{- sima_label -}}
+                {%- if sima_count > 0 %}
+                  <span class="sima-disciplinas__card-count">{{ sima_count }}</span>
+                {%- endif -%}
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="sima-disciplinas__progress" aria-hidden="true"><span></span></div>
+    </div>
   </sima-disciplinas>
 
   <script>
@@ -289,6 +452,16 @@
           this.slides = [...this.querySelectorAll('[data-sd-slide]')];
           this.list = this.querySelector('.sima-disciplinas__list');
           this.pic = this.querySelector('[data-sd-pic]');
+          this.rail = this.querySelector('[data-sd-rail]');
+          if (this.rail) {
+            this.style.setProperty('--sd-n', String(this.rail.children.length || 1));
+            const update = () => {
+              const max = this.rail.scrollWidth - this.rail.clientWidth;
+              this.style.setProperty('--sd-p', max > 0 ? (this.rail.scrollLeft / max).toFixed(4) : '0');
+            };
+            this.rail.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+            update();
+          }
           this.hover = window.matchMedia('(hover: hover) and (pointer: fine)');
           this.index = 0;
           this.hoverTimer = null;
@@ -369,7 +542,7 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Índice de disciplinas en tipografía gigante a la izquierda y una foto grande a la derecha que cambia al pasar el cursor o tocar. En celular, las disciplinas van en una fila de pestañas sobre la foto. Sale solo en la colección cuyo handle va en «Colección padre»."
+      "content": "Índice de disciplinas en tipografía gigante a la izquierda y una foto grande a la derecha que cambia al pasar el cursor. En celular, carrusel de fotos con el nombre de cada disciplina. Sale solo en la colección cuyo handle va en «Colección padre»."
     },
     {
       "type": "text",
