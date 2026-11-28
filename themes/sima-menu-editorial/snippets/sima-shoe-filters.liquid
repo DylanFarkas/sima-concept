@@ -15,6 +15,17 @@
   if collection.handle == 'zapatos'
     assign sima_shoe_parent = true
   endif
+  comment
+    Las subcolecciones por disciplina (zapatos-running...) muestran Género,
+    como la padre, y no Disciplina: la disciplina ya es la colección.
+  endcomment
+  assign sima_shoe_discipline = false
+  case collection.handle
+    when 'zapatos-running', 'zapatos-hiking', 'zapatos-training', 'zapatos-basketball', 'zapatos-classic'
+      assign sima_shoe = true
+      assign sima_shoe_parent = true
+      assign sima_shoe_discipline = true
+  endcase
 
   assign sima_aud_param = 'filter.p.m.custom.audiencia'
   assign sima_dis_param = 'filter.p.m.custom.disciplina'
@@ -60,7 +71,7 @@
   </details>
 {%- endif -%}
 
-{%- if sima_shoe -%}
+{%- if sima_shoe and sima_shoe_discipline == false -%}
   <details class="sima-grilla__filter" open>
     <summary>Disciplina{%- if sima_dis_count > 0 %} ({{ sima_dis_count }}){%- endif -%}</summary>
     <ul class="sima-grilla__options">

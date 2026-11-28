@@ -335,6 +335,56 @@
             "parent_handle": "mujer",
             "tone": "light"
           }
+        },
+        "zapatos_running": {
+          "type": "subcoleccion",
+          "settings": {
+            "handle": "zapatos-running",
+            "title": "Running",
+            "parent_label": "Zapatillas",
+            "parent_handle": "zapatos",
+            "tone": "dark"
+          }
+        },
+        "zapatos_hiking": {
+          "type": "subcoleccion",
+          "settings": {
+            "handle": "zapatos-hiking",
+            "title": "Hiking",
+            "parent_label": "Zapatillas",
+            "parent_handle": "zapatos",
+            "tone": "dark"
+          }
+        },
+        "zapatos_training": {
+          "type": "subcoleccion",
+          "settings": {
+            "handle": "zapatos-training",
+            "title": "Training",
+            "parent_label": "Zapatillas",
+            "parent_handle": "zapatos",
+            "tone": "dark"
+          }
+        },
+        "zapatos_basketball": {
+          "type": "subcoleccion",
+          "settings": {
+            "handle": "zapatos-basketball",
+            "title": "Basketball",
+            "parent_label": "Zapatillas",
+            "parent_handle": "zapatos",
+            "tone": "dark"
+          }
+        },
+        "zapatos_classic": {
+          "type": "subcoleccion",
+          "settings": {
+            "handle": "zapatos-classic",
+            "title": "Classic",
+            "parent_label": "Zapatillas",
+            "parent_handle": "zapatos",
+            "tone": "dark"
+          }
         }
       },
       "block_order": [
@@ -361,7 +411,12 @@
         "suplementos_creatinas",
         "suplementos_preentreno",
         "accesorios_entrenamiento",
-        "accesorios_hidratacion"
+        "accesorios_hidratacion",
+        "zapatos_running",
+        "zapatos_hiking",
+        "zapatos_training",
+        "zapatos_basketball",
+        "zapatos_classic"
       ],
       "name": "SIMA — Subcolección",
       "settings": {}
@@ -949,6 +1004,122 @@
         "padding-block-start": 0,
         "padding-block-end": 32
       }
+    },
+    "sima_audiencia": {
+      "type": "sima-audiencia",
+      "blocks": {
+        "panel_hombre": {
+          "type": "panel",
+          "settings": {
+            "collection": "zapatos-hombre",
+            "title": "Hombre",
+            "word": "Hombre",
+            "word_style": "auto",
+            "image": "shopify://shop_images/sima-zapatillas-hombre1.jpg",
+            "image_position": "center",
+            "image_position_mobile": ""
+          }
+        },
+        "panel_mujer": {
+          "type": "panel",
+          "settings": {
+            "collection": "zapatos-mujer",
+            "title": "Mujer",
+            "word": "Mujer",
+            "word_style": "auto",
+            "image": "shopify://shop_images/IMG_5319.jpg",
+            "image_position": "center",
+            "image_position_mobile": ""
+          }
+        }
+      },
+      "block_order": [
+        "panel_hombre",
+        "panel_mujer"
+      ],
+      "settings": {
+        "parent": "zapatos",
+        "eyebrow": "Hecho para tu ritmo",
+        "unit": "modelos",
+        "extra_collection": "zapatos-unisex",
+        "extra_label": "Ver unisex"
+      }
+    },
+    "sima_disciplinas": {
+      "type": "sima-disciplinas",
+      "blocks": {
+        "d_running": {
+          "type": "disciplina",
+          "settings": {
+            "label": "Running",
+            "image": "shopify://shop_images/IMG_5319.jpg",
+            "image_position": "center 62%",
+            "image_position_mobile": "",
+            "count_collection": "zapatos-running",
+            "filter_value": "",
+            "link": ""
+          }
+        },
+        "d_hiking": {
+          "type": "disciplina",
+          "settings": {
+            "label": "Hiking",
+            "image": "shopify://shop_images/117578.jpg",
+            "image_position": "center 55%",
+            "image_position_mobile": "",
+            "count_collection": "zapatos-hiking",
+            "filter_value": "",
+            "link": ""
+          }
+        },
+        "d_training": {
+          "type": "disciplina",
+          "settings": {
+            "label": "Training",
+            "image": "shopify://shop_images/sima-explora-entrenamiento.webp",
+            "image_position": "center 35%",
+            "image_position_mobile": "",
+            "count_collection": "zapatos-training",
+            "filter_value": "",
+            "link": ""
+          }
+        },
+        "d_basketball": {
+          "type": "disciplina",
+          "settings": {
+            "label": "Basketball",
+            "image": "shopify://shop_images/zapatillas-hero3.png",
+            "image_position": "center",
+            "image_position_mobile": "",
+            "count_collection": "zapatos-basketball",
+            "filter_value": "",
+            "link": ""
+          }
+        },
+        "d_classic": {
+          "type": "disciplina",
+          "settings": {
+            "label": "Classic",
+            "image": "shopify://shop_images/sima-zapatillas-mujer.jpg",
+            "image_position": "center 70%",
+            "image_position_mobile": "",
+            "count_collection": "zapatos-classic",
+            "filter_value": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "d_running",
+        "d_hiking",
+        "d_training",
+        "d_basketball",
+        "d_classic"
+      ],
+      "settings": {
+        "parent": "zapatos",
+        "eyebrow": "Por disciplina"
+      }
     }
   },
   "order": [
@@ -957,6 +1128,8 @@
     "hero_4UwKwP",
     "section",
     "sima_explora",
+    "sima_audiencia",
+    "sima_disciplinas",
     "sima_destacado",
     "sima_vendidos",
     "sima_grilla",

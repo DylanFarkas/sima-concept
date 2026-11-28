@@ -9,9 +9,12 @@
   {% style %}
     .sima-audiencia {
       --sa-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --sa-sand: #bcb1a6;
       --sa-mute: rgb(255 255 255 / 0.6);
-      --sa-line: rgb(255 255 255 / 0.12);
+      --sa-line: rgb(255 255 255 / 0.16);
+      --sa-word: clamp(2.5rem, 11.5vw, 4.75rem);
       display: block;
+      padding: 2.5rem var(--page-margin, 1.25rem) 3.5rem;
       background: #121212;
       color: #fff;
     }
@@ -22,8 +25,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 0.5rem 1.5rem;
-      padding: 1.25rem var(--page-margin, 1.25rem);
-      border-top: 1px solid var(--sa-line);
+      margin-bottom: 1.75rem;
     }
 
     .sima-audiencia__eyebrow {
@@ -48,7 +50,7 @@
       line-height: 1.2;
     }
 
-    .sima-audiencia__link {
+    .sima-audiencia__extra {
       color: #fff;
       font-size: 0.6875rem;
       font-weight: 600;
@@ -59,16 +61,17 @@
       padding-bottom: 0.25rem;
     }
 
-    .sima-audiencia__link:hover,
-    .sima-audiencia__link:focus-visible {
+    .sima-audiencia__extra:hover,
+    .sima-audiencia__extra:focus-visible {
       border-bottom-color: #fff;
       outline: none;
     }
 
     .sima-audiencia__list {
       display: grid;
-      grid-template-columns: repeat(var(--sa-cols, 2), minmax(0, 1fr));
-      gap: 2px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 0.75rem;
+      align-items: start;
       margin: 0;
       padding: 0;
       list-style: none;
@@ -78,115 +81,90 @@
       min-width: 0;
     }
 
-    .sima-audiencia__panel {
+    .sima-audiencia__card {
       position: relative;
-      isolation: isolate;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
-      background: #1a1a1a;
       color: #fff;
       text-decoration: none;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .sima-audiencia__panel:is(:focus, :focus-visible) {
+    .sima-audiencia__card:focus {
       outline: none;
     }
 
-    .sima-audiencia__panel:focus-visible {
-      box-shadow: inset 0 0 0 2px #fff;
+    .sima-audiencia__card:focus-visible .sima-audiencia__photo {
+      box-shadow: 0 0 0 2px #121212, 0 0 0 4px #fff;
+    }
+
+    /* El segundo panel baja: la composicion queda escalonada. */
+    .sima-audiencia__item:nth-child(2) {
+      margin-top: 3.5rem;
+    }
+
+    /* Arriba, la foto tapa el pie de las letras. Abajo, la palabra queda
+       justo debajo de la foto: si la foto tapara la parte de arriba, la O se
+       leeria como U. */
+    .sima-audiencia__item--top .sima-audiencia__word {
+      order: -1;
+      margin-bottom: -0.16em;
+    }
+
+    .sima-audiencia__item--bottom .sima-audiencia__word {
+      margin-top: 0.06em;
+    }
+
+    .sima-audiencia__photo {
+      position: relative;
+      z-index: 1;
+      display: block;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #1a1a1a;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .sima-audiencia__media {
       position: absolute;
       inset: 0;
-      z-index: -2;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: var(--sa-pos-m, var(--sa-pos, center));
     }
 
-    .sima-audiencia__shade {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: linear-gradient(
-        to top,
-        rgb(0 0 0 / 0.75) 0%,
-        rgb(0 0 0 / 0.4) 22%,
-        rgb(0 0 0 / 0) 45%
-      );
-    }
-
-    .sima-audiencia__content {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      padding: 0 0.875rem 1rem;
-    }
-
-    .sima-audiencia__name {
+    /* La palabra pasa por detras de la foto: la foto tapa el borde de las letras. */
+    .sima-audiencia__word {
+      position: relative;
+      z-index: 0;
+      display: block;
+      align-self: flex-start;
       margin: 0;
+      color: #fff;
       font-family: var(--font-heading--family);
-      font-size: clamp(1.75rem, 9.5vw, 3rem);
+      font-size: var(--sa-word);
       font-weight: 700;
-      line-height: 0.82;
+      line-height: 1;
       letter-spacing: -0.02em;
       white-space: nowrap;
       text-transform: uppercase;
-      text-shadow: 0 2px 24px rgb(0 0 0 / 0.35);
+      user-select: none;
     }
 
-    /* Sin foto: el nombre va en contorno, como la palabra final del Destacado. */
-    .sima-audiencia__panel--bare .sima-audiencia__name {
+    .sima-audiencia__word--outline {
       color: transparent;
-      -webkit-text-stroke: 1.5px #fff;
-      text-shadow: none;
-    }
-
-    .sima-audiencia__row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid rgb(255 255 255 / 0.35);
-      font-family: var(--font-body--family);
-      font-size: 0.6875rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      line-height: 1;
-      text-transform: uppercase;
-    }
-
-    .sima-audiencia__count {
-      color: rgb(255 255 255 / 0.85);
-    }
-
-    .sima-audiencia__arrow {
-      flex-shrink: 0;
-      width: 1.25rem;
-      height: 1.25rem;
-      transition: transform 240ms var(--sa-ease);
-    }
-
-    @media (hover: hover) {
-      .sima-audiencia__panel:hover .sima-audiencia__arrow {
-        transform: translateX(0.375rem);
-      }
-    }
-
-    .sima-audiencia__panel:active .sima-audiencia__arrow {
-      transform: translateX(0.375rem);
+      -webkit-text-stroke: 1.5px var(--sa-sand);
     }
 
     @media screen and (min-width: 750px) {
+      .sima-audiencia {
+        --sa-word: clamp(6rem, 12.5vw, 15rem);
+        padding: clamp(3.5rem, 6vw, 6rem) var(--page-margin, 2rem) clamp(4rem, 7vw, 7rem);
+      }
+
       .sima-audiencia__head {
-        padding: 1.5rem var(--page-margin, 2rem);
+        margin-bottom: clamp(2rem, 4vw, 3.5rem);
       }
 
       .sima-audiencia__eyebrow,
@@ -194,67 +172,68 @@
         font-size: 0.8125rem;
       }
 
-      .sima-audiencia__panel {
-        aspect-ratio: auto;
-        height: min(48vw, calc(100svh - var(--header-height, 66px)));
-        min-height: 28rem;
+      .sima-audiencia__list {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        column-gap: clamp(1rem, 1.6vw, 1.5rem);
+      }
+
+      .sima-audiencia__item:nth-child(odd) {
+        grid-column: 1 / span 5;
+      }
+
+      .sima-audiencia__item:nth-child(even) {
+        grid-column: 8 / span 5;
+      }
+
+      .sima-audiencia__item:nth-child(2) {
+        margin-top: clamp(2rem, 5vw, 6rem);
+      }
+
+      .sima-audiencia__item:nth-child(n + 3) {
+        margin-top: clamp(3rem, 6vw, 6rem);
       }
 
       .sima-audiencia__media {
         object-position: var(--sa-pos, center);
       }
 
-      .sima-audiencia__content {
-        gap: 1.25rem;
-        padding: 0 clamp(1.5rem, 2.6vw, 2.75rem) clamp(1.5rem, 2.6vw, 2.75rem);
+      /* La palabra cruza el borde de la foto hacia el centro de la seccion. */
+      .sima-audiencia__item:nth-child(odd) .sima-audiencia__word {
+        align-self: flex-start;
+        margin-left: 22%;
       }
 
-      .sima-audiencia__name {
-        font-size: clamp(3.5rem, 7.5vw, 8rem);
+      .sima-audiencia__item:nth-child(even) .sima-audiencia__word {
+        align-self: flex-end;
+        margin-right: 40%;
       }
 
-      .sima-audiencia__panel--bare .sima-audiencia__name {
+      .sima-audiencia__word--outline {
         -webkit-text-stroke-width: 2px;
       }
 
-      .sima-audiencia__row {
-        padding-top: 1rem;
-        font-size: 0.75rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .sima-audiencia__arrow {
-        transition: none;
+      .sima-audiencia__item--top .sima-audiencia__word {
+        margin-bottom: -0.22em;
       }
     }
   {% endstyle %}
 
   {%- liquid
-    assign sima_total = 0
-    for block in section.blocks
-      if block.settings.collection != blank
-        assign sima_total = sima_total | plus: block.settings.collection.products_count
-      endif
-    endfor
-    assign sima_extra = section.settings.extra_collection
-    if sima_extra != blank
-      assign sima_total = sima_total | plus: sima_extra.products_count
-    endif
     assign sima_unit = section.settings.unit | default: 'modelos'
+    assign sima_extra = section.settings.extra_collection
   -%}
 
-  <div class="sima-audiencia" style="--sa-cols: {{ section.blocks.size | at_most: 3 }};">
+  <div class="sima-audiencia">
     <div class="sima-audiencia__head">
       {%- if section.settings.eyebrow != blank -%}
         <h2 class="sima-audiencia__eyebrow">{{ section.settings.eyebrow }}</h2>
       {%- endif -%}
       <p class="sima-audiencia__meta">
-        {%- if sima_total > 0 -%}
-          <span>{{ sima_total }} {{ sima_unit }}</span>
+        {%- if collection.products_count > 0 -%}
+          <span>{{ collection.products_count }} {{ sima_unit }}</span>
         {%- endif -%}
         {%- if sima_extra != blank and section.settings.extra_label != blank -%}
-          <a class="sima-audiencia__link" href="{{ sima_extra.url }}">{{ section.settings.extra_label }}</a>
+          <a class="sima-audiencia__extra" href="{{ sima_extra.url }}">{{ section.settings.extra_label }}</a>
         {%- endif -%}
       </p>
     </div>
@@ -268,6 +247,29 @@
           if sima_name == blank and sima_col != blank
             assign sima_name = sima_col.title
           endif
+          assign sima_word = block.settings.word | default: sima_name
+
+          assign sima_outline = false
+          if block.settings.word_style == 'outline'
+            assign sima_outline = true
+          elsif block.settings.word_style == 'auto'
+            assign sima_mod = forloop.index | modulo: 2
+            if sima_mod == 0
+              assign sima_outline = true
+            endif
+          endif
+
+          assign sima_place = 'bottom'
+          assign sima_mod = forloop.index | modulo: 2
+          if sima_mod == 0
+            assign sima_place = 'top'
+          endif
+
+          assign sima_tag = 'div'
+          if sima_col != blank
+            assign sima_tag = 'a'
+          endif
+
           assign sima_style = ''
           if block.settings.image_position != blank
             assign sima_style = '--sa-pos: ' | append: block.settings.image_position | append: ';'
@@ -275,50 +277,30 @@
           if block.settings.image_position_mobile != blank
             assign sima_style = sima_style | append: '--sa-pos-m: ' | append: block.settings.image_position_mobile | append: ';'
           endif
-          assign sima_tag = 'div'
-          if sima_col != blank
-            assign sima_tag = 'a'
-          endif
         -%}
 
-        <li class="sima-audiencia__item" {{ block.shopify_attributes }}>
+        <li class="sima-audiencia__item sima-audiencia__item--{{ sima_place }}" {{ block.shopify_attributes }}>
           <{{ sima_tag }}
-            class="sima-audiencia__panel{% if sima_img == blank %} sima-audiencia__panel--bare{% endif %}"
-            {% if sima_col != blank %}
-              href="{{ sima_col.url }}"
-              aria-label="{{ sima_name | escape }}, {{ sima_col.products_count }} {{ sima_unit }}"
-            {% endif %}
-            {% if sima_style != blank %}
-              style="{{ sima_style }}"
-            {% endif %}
+            class="sima-audiencia__card"
+            {% if sima_col != blank %}href="{{ sima_col.url }}" aria-label="{{ sima_name | escape }}"{% endif %}
           >
-            {%- if sima_img != blank -%}
-              {{
-                sima_img
-                | image_url: width: 1920
-                | image_tag:
-                  class: 'sima-audiencia__media',
-                  widths: '400, 600, 900, 1200, 1500, 1920',
-                  sizes: '50vw',
-                  loading: 'lazy',
-                  alt: ''
-              }}
-              <span class="sima-audiencia__shade" aria-hidden="true"></span>
-            {%- endif -%}
-
-            <div class="sima-audiencia__content" aria-hidden="true">
-              <h3 class="sima-audiencia__name">{{ sima_name }}</h3>
-              <div class="sima-audiencia__row">
-                <span class="sima-audiencia__count">
-                  {%- if sima_col != blank -%}
-                    {{ sima_col.products_count }} {{ sima_unit }}
-                  {%- endif -%}
-                </span>
-                <svg class="sima-audiencia__arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
-                </svg>
-              </div>
-            </div>
+            <span class="sima-audiencia__photo"{% if sima_style != blank %} style="{{ sima_style }}"{% endif %}>
+              {%- if sima_img != blank -%}
+                {{
+                  sima_img
+                  | image_url: width: 1800
+                  | image_tag:
+                    class: 'sima-audiencia__media',
+                    widths: '360, 540, 720, 900, 1200, 1500, 1800',
+                    sizes: '(min-width: 750px) 42vw, 48vw',
+                    loading: 'lazy',
+                    alt: ''
+                }}
+              {%- endif -%}
+            </span>
+            <span class="sima-audiencia__word{% if sima_outline %} sima-audiencia__word--outline{% endif %}" aria-hidden="true">
+              {{- sima_word -}}
+            </span>
           </{{ sima_tag }}>
         </li>
       {%- endfor -%}
@@ -334,11 +316,11 @@
   "enabled_on": {
     "templates": ["collection"]
   },
-  "max_blocks": 3,
+  "max_blocks": 4,
   "settings": [
     {
       "type": "paragraph",
-      "content": "Paneles por audiencia con el nombre gigante y el conteo de productos. Sale solo en la colección cuyo handle va en «Colección padre». En celular los paneles quedan lado a lado. Un panel sin imagen muestra el nombre en contorno."
+      "content": "Dos fotos escalonadas con el nombre gigante por detrás. Sale solo en la colección cuyo handle va en «Colección padre». Toda la foto y la palabra llevan a la subcolección."
     },
     {
       "type": "text",
@@ -350,7 +332,7 @@
       "type": "text",
       "id": "eyebrow",
       "label": "Título pequeño",
-      "default": "Elige tu calzado"
+      "default": "Hecho para tu ritmo"
     },
     {
       "type": "text",
@@ -362,7 +344,7 @@
       "type": "collection",
       "id": "extra_collection",
       "label": "Enlace adicional",
-      "info": "Ej.: Zapatillas - Unisex. Suma al total y sale como enlace arriba a la derecha."
+      "info": "Ej.: Zapatillas - Unisex. Sale arriba a la derecha."
     },
     {
       "type": "text",
@@ -388,22 +370,39 @@
           "info": "Vacío usa el nombre de la subcolección"
         },
         {
+          "type": "text",
+          "id": "word",
+          "label": "Palabra gigante",
+          "info": "Vacío usa el nombre"
+        },
+        {
+          "type": "select",
+          "id": "word_style",
+          "label": "Estilo de la palabra",
+          "options": [
+            { "value": "auto", "label": "Automático (alterna)" },
+            { "value": "solid", "label": "Sólida" },
+            { "value": "outline", "label": "Contorno" }
+          ],
+          "default": "auto"
+        },
+        {
           "type": "image_picker",
           "id": "image",
           "label": "Imagen",
-          "info": "Vacío muestra el nombre en contorno sobre negro"
+          "info": "Vertical 3:4, 1.200 px de ancho o más"
         },
         {
           "type": "text",
           "id": "image_position",
-          "label": "Encuadre en escritorio",
+          "label": "Encuadre en computador",
           "info": "Ej.: center, 50% 75%"
         },
         {
           "type": "text",
           "id": "image_position_mobile",
           "label": "Encuadre en celular",
-          "info": "Vacío usa el de escritorio"
+          "info": "Vacío usa el de computador"
         }
       ]
     }
