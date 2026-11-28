@@ -767,11 +767,24 @@
             "product_4": "basics-leggins",
             "product_5": "enterizo-vitalia"
           }
+        },
+        "zapatos": {
+          "type": "coleccion",
+          "settings": {
+            "handle": "zapatos",
+            "tone": "dark",
+            "product_1": "adidas-samba-unisex",
+            "product_2": "salomon-hombre",
+            "product_3": "adidas-adizero-dropset-hombre",
+            "product_4": "hoka-hombre",
+            "product_5": "adidas-adizero-mujer"
+          }
         }
       },
       "block_order": [
         "hombre",
-        "mujer"
+        "mujer",
+        "zapatos"
       ],
       "name": "SIMA — Más vendidos",
       "settings": {
@@ -1127,11 +1140,11 @@
     "sima_subcoleccion",
     "hero_4UwKwP",
     "section",
+    "sima_vendidos",
     "sima_explora",
     "sima_audiencia",
     "sima_disciplinas",
     "sima_destacado",
-    "sima_vendidos",
     "sima_grilla",
     "main"
   ]
