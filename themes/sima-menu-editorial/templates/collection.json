@@ -1052,8 +1052,8 @@
           "type": "disciplina",
           "settings": {
             "label": "Running",
-            "image": "shopify://shop_images/IMG_5319.jpg",
-            "image_position": "center 62%",
+            "image": "shopify://shop_images/sima-running.jpg",
+            "image_position": "center",
             "image_position_mobile": "",
             "count_collection": "zapatos-running",
             "filter_value": "",
@@ -1064,8 +1064,8 @@
           "type": "disciplina",
           "settings": {
             "label": "Hiking",
-            "image": "shopify://shop_images/117578.jpg",
-            "image_position": "center 55%",
+            "image": "shopify://shop_images/sima-hiking.jpg",
+            "image_position": "center",
             "image_position_mobile": "",
             "count_collection": "zapatos-hiking",
             "filter_value": "",
@@ -1076,8 +1076,8 @@
           "type": "disciplina",
           "settings": {
             "label": "Training",
-            "image": "shopify://shop_images/sima-explora-entrenamiento.webp",
-            "image_position": "center 35%",
+            "image": "shopify://shop_images/sima-training.jpg",
+            "image_position": "center",
             "image_position_mobile": "",
             "count_collection": "zapatos-training",
             "filter_value": "",
@@ -1088,7 +1088,7 @@
           "type": "disciplina",
           "settings": {
             "label": "Basketball",
-            "image": "shopify://shop_images/zapatillas-hero3.png",
+            "image": "shopify://shop_images/sima-basketball.jpg",
             "image_position": "center",
             "image_position_mobile": "",
             "count_collection": "zapatos-basketball",
@@ -1100,8 +1100,8 @@
           "type": "disciplina",
           "settings": {
             "label": "Classic",
-            "image": "shopify://shop_images/sima-zapatillas-mujer.jpg",
-            "image_position": "center 70%",
+            "image": "shopify://shop_images/sima-classic.jpg",
+            "image_position": "center",
             "image_position_mobile": "",
             "count_collection": "zapatos-classic",
             "filter_value": "",
