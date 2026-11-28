@@ -74,7 +74,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       transition:
-        background-size 900ms var(--sd-ease2),
+        background-size 600ms var(--sd-ease2),
         -webkit-text-stroke-color 450ms ease;
     }
 
@@ -108,13 +108,11 @@
     }
 
     /* Foto: cortina con profundidad. La nueva entra en la direccion del
-       movimiento en la lista (bajar: desde abajo; subir: desde arriba) y se
-       asienta desde un zoom leve. La anterior queda debajo, se desplaza y se
-       oscurece. Curvas suaves y largas para que el cambio sea fluido. */
+       movimiento en la lista (bajar: desde abajo; subir: desde arriba), sin
+       zoom. La anterior queda debajo, se desplaza un poco y se oscurece. */
     .sima-disciplinas__pic {
       --sd-curtain: cubic-bezier(0.65, 0, 0.35, 1);
-      --sd-settle: cubic-bezier(0.22, 1, 0.36, 1);
-      --sd-dur: 1300ms;
+      --sd-dur: 800ms;
       position: relative;
       display: block;
       aspect-ratio: 4 / 5;
@@ -142,7 +140,7 @@
       z-index: 1;
       visibility: visible;
       clip-path: inset(0 0 0 0);
-      transition: clip-path 600ms var(--sd-curtain);
+      transition: clip-path 400ms var(--sd-curtain);
     }
 
     .sima-disciplinas__slide::after {
@@ -170,18 +168,18 @@
     }
 
     .sima-disciplinas__slide.is-active .sima-disciplinas__media {
-      transition: transform 1900ms var(--sd-settle);
+      transition: transform var(--sd-dur) var(--sd-curtain);
       will-change: transform;
     }
 
     .sima-disciplinas__slide.is-leaving .sima-disciplinas__media {
-      transform: translateY(-4%) scale(1.04);
+      transform: translateY(-4%);
       transition: transform var(--sd-dur) var(--sd-curtain);
       will-change: transform;
     }
 
     .sima-disciplinas__slide.is-leaving.from-top .sima-disciplinas__media {
-      transform: translateY(4%) scale(1.04);
+      transform: translateY(4%);
     }
 
     /* Punto de partida de la foto que entra (sin transicion). */
@@ -197,7 +195,7 @@
     }
 
     .sima-disciplinas__slide.is-entering .sima-disciplinas__media {
-      transform: translateY(8%) scale(1.1);
+      transform: translateY(8%);
     }
 
     .sima-disciplinas__slide.is-entering.from-top {
@@ -205,7 +203,7 @@
     }
 
     .sima-disciplinas__slide.is-entering.from-top .sima-disciplinas__media {
-      transform: translateY(-8%) scale(1.1);
+      transform: translateY(-8%);
     }
 
     @media screen and (min-width: 750px) {
@@ -396,7 +394,7 @@
               this.slides.forEach((s) => {
                 if (s !== next) s.className = base;
               });
-            }, 2000);
+            }, 1100);
           }
 
           /* En celular, la fila de pestanas acompana a la elegida. */
