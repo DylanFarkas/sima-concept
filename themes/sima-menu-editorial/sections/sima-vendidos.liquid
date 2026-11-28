@@ -8,7 +8,7 @@
 
 {%- assign sima_count = 0 -%}
 {%- if sima_match != blank -%}
-  {%- for index in (1..5) -%}
+  {%- for index in (1..8) -%}
     {%- assign sima_key = 'product_' | append: index -%}
     {%- if sima_match.settings[sima_key] != blank -%}
       {%- assign sima_count = sima_count | plus: 1 -%}
@@ -25,12 +25,22 @@
     <div class="sima-vendidos__inner">
       <div class="sima-vendidos__head">
         <h2 class="sima-vendidos__title">{{ section.settings.heading }}</h2>
-        {%- if section.settings.eyebrow != blank -%}
-          <p class="sima-vendidos__eyebrow">{{ section.settings.eyebrow }}</p>
-        {%- endif -%}
+        <div class="sima-vendidos__side">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="sima-vendidos__eyebrow">{{ section.settings.eyebrow }}</p>
+          {%- endif -%}
+          <div class="sima-vendidos__arrows">
+            <button type="button" class="sima-vendidos__arrow" data-sv-prev aria-label="Anterior">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17 10H4m5-5-5 5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+            </button>
+            <button type="button" class="sima-vendidos__arrow" data-sv-next aria-label="Siguiente">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+            </button>
+          </div>
+        </div>
       </div>
-      <ul class="sima-vendidos__list">
-        {%- for index in (1..5) -%}
+      <ul class="sima-vendidos__list" data-sv-track>
+        {%- for index in (1..8) -%}
           {%- assign sima_key = 'product_' | append: index -%}
           {%- assign product = sima_match.settings[sima_key] -%}
           {%- if product != blank -%}
@@ -55,8 +65,39 @@
           {%- endif -%}
         {%- endfor -%}
       </ul>
+      <div class="sima-vendidos__progress" aria-hidden="true"><span></span></div>
     </div>
   </section>
+
+  <script>
+    (() => {
+      /* Carrusel: flechas que avanzan una tarjeta y una linea de avance. */
+      document.querySelectorAll('.sima-vendidos:not([data-sv-ready])').forEach((root) => {
+        root.setAttribute('data-sv-ready', '');
+        const track = root.querySelector('[data-sv-track]');
+        if (!track) return;
+        root.style.setProperty('--sv-n', String(track.children.length || 1));
+        const step = () => {
+          const item = track.children[0];
+          const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+          return item ? item.getBoundingClientRect().width + gap : track.clientWidth;
+        };
+        const update = () => {
+          const max = track.scrollWidth - track.clientWidth;
+          const p = max > 0 ? track.scrollLeft / max : 0;
+          root.style.setProperty('--sv-p', p.toFixed(4));
+          root.toggleAttribute('data-sv-static', max <= 1);
+          root.querySelector('[data-sv-prev]').disabled = track.scrollLeft <= 1;
+          root.querySelector('[data-sv-next]').disabled = track.scrollLeft >= max - 1;
+        };
+        root.querySelector('[data-sv-prev]').addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+        root.querySelector('[data-sv-next]').addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+        track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+        window.addEventListener('resize', update);
+        update();
+      });
+    })();
+  </script>
 {%- endif -%}
 
 {% stylesheet %}
@@ -107,13 +148,97 @@
     color: rgb(255 255 255 / 0.45);
   }
 
-  .sima-vendidos__list {
+  .sima-vendidos__side {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .sima-vendidos__arrows {
+    display: none;
+    gap: 0.5rem;
+  }
+
+  .sima-vendidos__arrow {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-    margin: 2.5rem 0 0;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
     padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    opacity: 0.6;
+    cursor: pointer;
+    transition: opacity 160ms ease, background-color 160ms ease, color 160ms ease;
+  }
+
+  .sima-vendidos__arrow svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .sima-vendidos__arrow:hover:not(:disabled),
+  .sima-vendidos__arrow:focus-visible {
+    opacity: 1;
+    outline: none;
+  }
+
+  .sima-vendidos__arrow:disabled {
+    opacity: 0.2;
+    cursor: default;
+  }
+
+  /* Carrusel: se desliza con el dedo y en computador con las flechas. */
+  .sima-vendidos__list {
+    display: flex;
+    gap: 0.75rem;
+    margin: 2.5rem calc(var(--page-margin) * -1) 0;
+    padding: 0 var(--page-margin);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-margin);
+    scrollbar-width: none;
     list-style: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .sima-vendidos__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sima-vendidos__list > li {
+    flex: 0 0 68%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .sima-vendidos__progress {
+    position: relative;
+    height: 1px;
+    margin-top: 1.5rem;
+    overflow: hidden;
+    background: rgb(255 255 255 / 0.2);
+  }
+
+  .sima-vendidos--light .sima-vendidos__progress {
+    background: rgb(18 18 18 / 0.15);
+  }
+
+  .sima-vendidos__progress span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(100% / var(--sv-n, 5));
+    height: 100%;
+    background: currentColor;
+    transform: translateX(calc(var(--sv-p, 0) * (var(--sv-n, 5) - 1) * 100%));
+  }
+
+  .sima-vendidos[data-sv-static] .sima-vendidos__progress,
+  .sima-vendidos[data-sv-static] .sima-vendidos__arrows {
+    visibility: hidden;
   }
 
   /* Nombre y precio debajo de la foto, en todas las colecciones (como Mujer). */
@@ -172,8 +297,8 @@
   }
 
   @media screen and (min-width: 640px) {
-    .sima-vendidos__list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .sima-vendidos__list > li {
+      flex-basis: 40%;
     }
   }
 
@@ -209,8 +334,19 @@
     }
 
     .sima-vendidos__list {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1rem;
       margin-top: 3rem;
+      margin-inline: 0;
+      padding: 0;
+      scroll-padding-inline: 0;
+    }
+
+    .sima-vendidos__list > li {
+      flex-basis: calc((100% - 3rem) / 4);
+    }
+
+    .sima-vendidos__arrows {
+      display: flex;
     }
   }
 {% endstylesheet %}
@@ -279,6 +415,21 @@
           "type": "product",
           "id": "product_5",
           "label": "Producto 5"
+        },
+        {
+          "type": "product",
+          "id": "product_6",
+          "label": "Producto 6"
+        },
+        {
+          "type": "product",
+          "id": "product_7",
+          "label": "Producto 7"
+        },
+        {
+          "type": "product",
+          "id": "product_8",
+          "label": "Producto 8"
         }
       ]
     }
