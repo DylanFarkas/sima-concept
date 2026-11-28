@@ -65,11 +65,22 @@
       text-transform: uppercase;
       -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.4);
       -webkit-tap-highlight-color: transparent;
-      transition: color 350ms ease, -webkit-text-stroke-color 350ms ease;
+      /* El relleno blanco entra de izquierda a derecha y, al salir, se vacia
+         hacia la derecha (la posicion cambia al instante, el tamano se anima). */
+      background-image: linear-gradient(#fff, #fff);
+      background-repeat: no-repeat;
+      background-position: right center;
+      background-size: 0% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      transition:
+        background-size 750ms var(--sd-ease2),
+        -webkit-text-stroke-color 450ms ease;
     }
 
     .sima-disciplinas__word.is-active {
-      color: #fff;
+      background-position: left center;
+      background-size: 100% 100%;
       -webkit-text-stroke-color: #fff;
     }
 
@@ -89,15 +100,63 @@
       font-weight: 500;
       letter-spacing: 0.1em;
       -webkit-text-stroke: 0;
+      transition: color 450ms ease;
     }
 
-    /* Foto: la nueva se descubre de arriba abajo mientras la anterior se va. */
+    .sima-disciplinas__word.is-active .sima-disciplinas__count {
+      color: #fff;
+    }
+
+    /* Foto: cortina con profundidad. La nueva entra en la direccion del
+       movimiento en la lista (bajar: desde abajo; subir: desde arriba), con un
+       borde arena delante del corte y la foto asentandose desde un zoom leve.
+       La anterior queda debajo, se desplaza y se oscurece. */
     .sima-disciplinas__pic {
+      --sd-curtain: cubic-bezier(0.77, 0, 0.18, 1);
+      --sd-settle: cubic-bezier(0.16, 1, 0.3, 1);
+      --sd-dur: 1050ms;
       position: relative;
       display: block;
       aspect-ratio: 4 / 5;
       overflow: hidden;
       background: #1a1a1a;
+    }
+
+    .sima-disciplinas__slide {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: #bcb1a6;
+      visibility: hidden;
+    }
+
+    .sima-disciplinas__slide.is-active {
+      z-index: 2;
+      visibility: visible;
+      clip-path: inset(0 0 0 0);
+      transition: clip-path var(--sd-dur) var(--sd-curtain);
+    }
+
+    .sima-disciplinas__slide.is-leaving {
+      z-index: 1;
+      visibility: visible;
+      clip-path: inset(0 0 0 0);
+      transition: clip-path 500ms var(--sd-curtain);
+    }
+
+    .sima-disciplinas__slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sima-disciplinas__slide.is-leaving::after {
+      opacity: 0.55;
+      transition: opacity var(--sd-dur) var(--sd-curtain);
     }
 
     .sima-disciplinas__media {
@@ -107,14 +166,51 @@
       height: 100%;
       object-fit: cover;
       object-position: var(--sd-pos-m, var(--sd-pos, center));
-      opacity: 0;
-      clip-path: inset(0 0 100% 0);
-      transition: opacity 700ms var(--sd-ease2), clip-path 900ms var(--sd-ease);
+      transform: none;
+      clip-path: inset(0 0 0 0);
     }
 
-    .sima-disciplinas__media.is-active {
-      opacity: 1;
-      clip-path: inset(0 0 0 0);
+    .sima-disciplinas__slide.is-active .sima-disciplinas__media {
+      transition:
+        transform 1500ms var(--sd-settle),
+        clip-path var(--sd-dur) var(--sd-curtain) 28ms;
+    }
+
+    .sima-disciplinas__slide.is-leaving .sima-disciplinas__media {
+      transform: translateY(-6%) scale(1.06);
+      transition:
+        transform var(--sd-dur) var(--sd-curtain),
+        clip-path 500ms var(--sd-curtain);
+    }
+
+    .sima-disciplinas__slide.is-leaving.from-top .sima-disciplinas__media {
+      transform: translateY(6%) scale(1.06);
+    }
+
+    /* Punto de partida de la foto que entra (sin transicion). */
+    .sima-disciplinas__slide.is-entering,
+    .sima-disciplinas__slide.is-entering .sima-disciplinas__media {
+      transition: none !important;
+    }
+
+    .sima-disciplinas__slide.is-entering {
+      z-index: 2;
+      visibility: visible;
+      clip-path: inset(100% 0 0 0);
+    }
+
+    .sima-disciplinas__slide.is-entering .sima-disciplinas__media {
+      transform: translateY(12%) scale(1.16);
+      clip-path: inset(100% 0 0 0);
+    }
+
+    .sima-disciplinas__slide.is-entering.from-top {
+      clip-path: inset(0 0 100% 0);
+    }
+
+    .sima-disciplinas__slide.is-entering.from-top .sima-disciplinas__media {
+      transform: translateY(-12%) scale(1.16);
+      clip-path: inset(0 0 100% 0);
     }
 
     @media screen and (min-width: 750px) {
@@ -157,8 +253,11 @@
 
     @media (prefers-reduced-motion: reduce) {
       .sima-disciplinas__word,
+      .sima-disciplinas__count,
+      .sima-disciplinas__slide,
+      .sima-disciplinas__slide::after,
       .sima-disciplinas__media {
-        transition: none;
+        transition: none !important;
       }
     }
   {% endstyle %}
@@ -213,28 +312,25 @@
             if block.settings.image_position_mobile != blank
               assign sima_style = sima_style | append: '--sd-pos-m: ' | append: block.settings.image_position_mobile | append: ';'
             endif
-            assign sima_class = 'sima-disciplinas__media'
-            if forloop.first
-              assign sima_class = sima_class | append: ' is-active'
-            endif
-            assign sima_loading = 'lazy'
           -%}
-          {%- if block.settings.image != blank -%}
-            {{
-              block.settings.image
-              | image_url: width: 2000
-              | image_tag:
-                class: sima_class,
-                style: sima_style,
-                widths: '480, 720, 960, 1200, 1600, 2000',
-                sizes: '(min-width: 750px) 55vw, 100vw',
-                loading: sima_loading,
-                alt: '',
-                data-sd-media: ''
-            }}
-          {%- else -%}
-            <span class="{{ sima_class }}" data-sd-media></span>
-          {%- endif -%}
+          <span
+            class="sima-disciplinas__slide{% if forloop.first %} is-active{% endif %}"
+            {% if sima_style != blank %}style="{{ sima_style }}"{% endif %}
+            data-sd-slide
+          >
+            {%- if block.settings.image != blank -%}
+              {{
+                block.settings.image
+                | image_url: width: 2000
+                | image_tag:
+                  class: 'sima-disciplinas__media',
+                  widths: '480, 720, 960, 1200, 1600, 2000',
+                  sizes: '(min-width: 750px) 55vw, 100vw',
+                  loading: 'lazy',
+                  alt: ''
+              }}
+            {%- endif -%}
+          </span>
         {%- endfor -%}
 
       </a>
@@ -251,16 +347,23 @@
       class SimaDisciplinas extends HTMLElement {
         connectedCallback() {
           this.words = [...this.querySelectorAll('[data-sd-word]')];
-          this.media = [...this.querySelectorAll('[data-sd-media]')];
+          this.slides = [...this.querySelectorAll('[data-sd-slide]')];
+          this.list = this.querySelector('.sima-disciplinas__list');
           this.pic = this.querySelector('[data-sd-pic]');
           this.hover = window.matchMedia('(hover: hover) and (pointer: fine)');
           this.index = 0;
+          this.hoverTimer = null;
+          this.cleanTimer = null;
           if (this.pic && this.words[0]) this.pic.href = this.words[0].href;
 
           this.words.forEach((word, i) => {
+            /* Un retardo minimo evita cambiar de foto al cruzar filas con el cursor. */
             word.addEventListener('mouseenter', () => {
-              if (this.hover.matches) this.select(i);
+              if (!this.hover.matches) return;
+              clearTimeout(this.hoverTimer);
+              this.hoverTimer = setTimeout(() => this.select(i), 70);
             });
+            word.addEventListener('mouseleave', () => clearTimeout(this.hoverTimer));
             word.addEventListener('focus', () => this.select(i));
             word.addEventListener('click', (event) => {
               if (this.hover.matches || i === this.index) return;
@@ -272,15 +375,41 @@
 
         select(i) {
           if (i === this.index) return;
+          const prev = this.slides[this.index];
+          const next = this.slides[i];
+          const fromTop = i < this.index;
           this.index = i;
+
           this.words.forEach((w, j) => {
             w.classList.toggle('is-active', j === i);
             if (j === i) w.setAttribute('aria-current', 'true');
             else w.removeAttribute('aria-current');
           });
-          this.media.forEach((m, j) => m.classList.toggle('is-active', j === i));
           if (this.pic) this.pic.href = this.words[i].href;
-          this.words[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+
+          if (prev && next) {
+            const base = 'sima-disciplinas__slide';
+            this.slides.forEach((s) => {
+              if (s !== prev && s !== next) s.className = base;
+            });
+            prev.className = `${base} is-leaving${fromTop ? ' from-top' : ''}`;
+            next.className = `${base} is-entering${fromTop ? ' from-top' : ''}`;
+            void next.offsetWidth;
+            next.className = `${base} is-active`;
+            clearTimeout(this.cleanTimer);
+            this.cleanTimer = setTimeout(() => {
+              this.slides.forEach((s) => {
+                if (s !== next) s.className = base;
+              });
+            }, 1600);
+          }
+
+          /* En celular, la fila de pestanas acompana a la elegida. */
+          if (this.list && this.list.scrollWidth > this.list.clientWidth) {
+            const word = this.words[i];
+            const left = word.getBoundingClientRect().left - this.list.getBoundingClientRect().left + this.list.scrollLeft;
+            this.list.scrollTo({ left: Math.max(0, left - 20), behavior: 'smooth' });
+          }
         }
       }
 
