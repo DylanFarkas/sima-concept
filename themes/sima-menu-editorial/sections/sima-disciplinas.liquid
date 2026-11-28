@@ -107,12 +107,9 @@
       color: #fff;
     }
 
-    /* Foto: cortina con profundidad. La nueva entra en la direccion del
-       movimiento en la lista (bajar: desde abajo; subir: desde arriba), sin
-       zoom. La anterior queda debajo, se desplaza un poco y se oscurece. */
+    /* Foto: fundido simple y rapido. La nueva aparece encima de la anterior,
+       que sigue visible debajo hasta que termina el fundido. */
     .sima-disciplinas__pic {
-      --sd-curtain: cubic-bezier(0.65, 0, 0.35, 1);
-      --sd-dur: 800ms;
       position: relative;
       display: block;
       aspect-ratio: 4 / 5;
@@ -124,37 +121,28 @@
       position: absolute;
       inset: 0;
       z-index: 0;
-      overflow: hidden;
+      opacity: 0;
       visibility: hidden;
     }
 
     .sima-disciplinas__slide.is-active {
       z-index: 2;
+      opacity: 1;
       visibility: visible;
-      clip-path: inset(0 0 0 0);
-      transition: clip-path var(--sd-dur) var(--sd-curtain);
-      will-change: clip-path;
+      transition: opacity 380ms ease;
     }
 
     .sima-disciplinas__slide.is-leaving {
       z-index: 1;
+      opacity: 1;
       visibility: visible;
-      clip-path: inset(0 0 0 0);
-      transition: clip-path 400ms var(--sd-curtain);
     }
 
-    .sima-disciplinas__slide::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: #000;
+    .sima-disciplinas__slide.is-entering {
+      z-index: 2;
       opacity: 0;
-      pointer-events: none;
-    }
-
-    .sima-disciplinas__slide.is-leaving::after {
-      opacity: 0.45;
-      transition: opacity var(--sd-dur) var(--sd-curtain);
+      visibility: visible;
+      transition: none !important;
     }
 
     .sima-disciplinas__media {
@@ -164,46 +152,6 @@
       height: 100%;
       object-fit: cover;
       object-position: var(--sd-pos-m, var(--sd-pos, center));
-      transform: none;
-    }
-
-    .sima-disciplinas__slide.is-active .sima-disciplinas__media {
-      transition: transform var(--sd-dur) var(--sd-curtain);
-      will-change: transform;
-    }
-
-    .sima-disciplinas__slide.is-leaving .sima-disciplinas__media {
-      transform: translateY(-4%);
-      transition: transform var(--sd-dur) var(--sd-curtain);
-      will-change: transform;
-    }
-
-    .sima-disciplinas__slide.is-leaving.from-top .sima-disciplinas__media {
-      transform: translateY(4%);
-    }
-
-    /* Punto de partida de la foto que entra (sin transicion). */
-    .sima-disciplinas__slide.is-entering,
-    .sima-disciplinas__slide.is-entering .sima-disciplinas__media {
-      transition: none !important;
-    }
-
-    .sima-disciplinas__slide.is-entering {
-      z-index: 2;
-      visibility: visible;
-      clip-path: inset(100% 0 0 0);
-    }
-
-    .sima-disciplinas__slide.is-entering .sima-disciplinas__media {
-      transform: translateY(8%);
-    }
-
-    .sima-disciplinas__slide.is-entering.from-top {
-      clip-path: inset(0 0 100% 0);
-    }
-
-    .sima-disciplinas__slide.is-entering.from-top .sima-disciplinas__media {
-      transform: translateY(-8%);
     }
 
     @media screen and (min-width: 750px) {
@@ -247,9 +195,7 @@
     @media (prefers-reduced-motion: reduce) {
       .sima-disciplinas__word,
       .sima-disciplinas__count,
-      .sima-disciplinas__slide,
-      .sima-disciplinas__slide::after,
-      .sima-disciplinas__media {
+      .sima-disciplinas__slide {
         transition: none !important;
       }
     }
@@ -394,7 +340,7 @@
               this.slides.forEach((s) => {
                 if (s !== next) s.className = base;
               });
-            }, 1100);
+            }, 450);
           }
 
           /* En celular, la fila de pestanas acompana a la elegida. */
