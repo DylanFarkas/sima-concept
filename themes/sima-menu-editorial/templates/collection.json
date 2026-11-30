@@ -788,12 +788,29 @@
             "product_7": "nike-zegama",
             "product_8": "nike-kyrie-irving"
           }
+        },
+        "suplementos": {
+          "type": "coleccion",
+          "settings": {
+            "handle": "suplementos",
+            "tone": "dark",
+            "fit": "contain",
+            "product_1": "optimum-nutrition-gold-standard-100-whey-proteina",
+            "product_2": "nutramerican-bipro-classic-proteina",
+            "product_3": "optimum-nutrition-micronized-creatine-powder-creatina",
+            "product_4": "muscletech-platinum-creatine-creatina",
+            "product_5": "nutramerican-megaplex-creatine-power-creatina",
+            "product_6": "amino-energy-electrolitos-aminoacidos",
+            "product_7": "optimum-nutrition-gold-standard-100-isolate-proteina",
+            "product_8": "nutramerican-bipro-ripped-proteina"
+          }
         }
       },
       "block_order": [
         "hombre",
         "mujer",
-        "zapatos"
+        "zapatos",
+        "suplementos"
       ],
       "name": "SIMA — Más vendidos",
       "settings": {

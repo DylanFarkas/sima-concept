@@ -21,7 +21,7 @@
   {%- if sima_match.settings.tone == 'light' -%}
     {%- assign sima_light = true -%}
   {%- endif -%}
-  <section class="sima-vendidos{% if sima_light %} sima-vendidos--light{% endif %}" {{ sima_match.shopify_attributes }}>
+  <section class="sima-vendidos{% if sima_light %} sima-vendidos--light{% endif %}{% if sima_match.settings.fit == 'contain' %} sima-vendidos--packshot{% endif %}" {{ sima_match.shopify_attributes }}>
     <div class="sima-vendidos__inner">
       <div class="sima-vendidos__head">
         <h2 class="sima-vendidos__title">{{ section.settings.heading }}</h2>
@@ -269,6 +269,14 @@
     display: none;
   }
 
+  /* Envase completo (suplementos): la foto entera, centrada sobre blanco y con aire */
+  .sima-vendidos--packshot .sima-vendidos__card img {
+    box-sizing: border-box;
+    padding: 12%;
+    object-fit: contain;
+    background: #ffffff;
+  }
+
   .sima-vendidos__meta {
     display: flex;
     align-items: flex-end;
@@ -391,6 +399,17 @@
             { "value": "light", "label": "Blanco" }
           ],
           "default": "dark"
+        },
+        {
+          "type": "select",
+          "id": "fit",
+          "label": "Fotos",
+          "info": "«Envase completo» muestra la foto entera sobre blanco, para productos con foto de estudio (suplementos).",
+          "options": [
+            { "value": "cover", "label": "Recortar a la tarjeta" },
+            { "value": "contain", "label": "Envase completo" }
+          ],
+          "default": "cover"
         },
         {
           "type": "product",
