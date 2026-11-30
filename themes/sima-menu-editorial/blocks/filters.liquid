@@ -203,6 +203,7 @@
 
               {% capture rendered_filters %}
                 {%- for filter in filters -%}
+                  {%- if filter.param_name == 'filter.v.option.color' -%}{%- continue -%}{%- endif -%}
                   {% case filter.type %}
                     {% when 'price_range' %}
                       {%- liquid
@@ -473,6 +474,7 @@
                 {% assign is_active = false %}
 
                 {%- for filter in filters -%}
+                  {%- if filter.param_name == 'filter.v.option.color' -%}{%- continue -%}{%- endif -%}
                   {% case filter.type %}
                     {% when 'price_range' %}
                       {%- liquid
