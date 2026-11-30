@@ -793,7 +793,7 @@
           "type": "coleccion",
           "settings": {
             "handle": "suplementos",
-            "tone": "dark",
+            "tone": "light",
             "fit": "contain",
             "product_1": "optimum-nutrition-gold-standard-100-whey-proteina",
             "product_2": "nutramerican-bipro-classic-proteina",
