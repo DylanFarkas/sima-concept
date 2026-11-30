@@ -98,6 +98,44 @@ function syncGuide(root, fit, col, audience) {
   });
 }
 
+// En unisex, una talla sin equivalencia en el género elegido no se puede escoger.
+function blockWithoutFit(input, blocked) {
+  const label = input.closest("label");
+  if (blocked) {
+    input.disabled = true;
+    input.dataset.simaNofit = "";
+    label?.classList.add("is-sima-nofit");
+  } else if (input.dataset.simaNofit !== undefined) {
+    input.disabled = false;
+    delete input.dataset.simaNofit;
+    label?.classList.remove("is-sima-nofit");
+  }
+}
+
+// Al cambiar de género, si la talla elegida no existe ahí, pasa a la más cercana que sí exista.
+function moveToFittingSize(productId, fit) {
+  document.querySelectorAll(`[data-sima-shoe][data-sima-product="${productId}"]`).forEach((fieldset) => {
+    if (fieldset.dataset.simaAudience !== "unisex") return;
+    const inputs = [...fieldset.querySelectorAll("input[data-sima-col]")];
+    const index = inputs.findIndex((input) => input.checked);
+    if (index < 0 || rowFor(fit, inputs[index].dataset.simaCol)) return;
+    let best = null;
+    let bestDistance = Infinity;
+    inputs.forEach((input, i) => {
+      if (!rowFor(fit, input.dataset.simaCol)) return;
+      const distance = Math.abs(i - index);
+      if (distance < bestDistance) {
+        best = input;
+        bestDistance = distance;
+      }
+    });
+    if (best) {
+      best.disabled = false;
+      best.click();
+    }
+  });
+}
+
 function apply() {
   const system = readSystem();
   document.querySelectorAll("[data-sima-shoe]").forEach((fieldset) => {
@@ -118,6 +156,7 @@ function apply() {
     fieldset.querySelectorAll("input[data-sima-col]").forEach((input) => {
       if (!(input instanceof HTMLInputElement)) return;
       const value = input.dataset.simaCol || input.value;
+      blockWithoutFit(input, audience === "unisex" && fit && !rowFor(fit, value));
       const shown = label(system, value, fit);
       const text = input.parentElement?.querySelector("[data-key='variant-option-text']");
       if (text && text.textContent !== shown) text.textContent = shown;
@@ -210,6 +249,7 @@ document.addEventListener("click", (event) => {
     event.preventDefault();
     fitByProduct.set(fitButton.dataset.simaProduct, fitButton.dataset.simaFit);
     apply();
+    moveToFittingSize(fitButton.dataset.simaProduct, fitButton.dataset.simaFit);
     return;
   }
 
