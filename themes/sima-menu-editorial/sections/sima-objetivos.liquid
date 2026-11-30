@@ -1,0 +1,488 @@
+{%- comment -%}
+  SIMA — Por objetivo. Sale solo en la colección cuyo handle va en «Colección padre»
+  (hoy: suplementos). Tres fichas sin recuadro: envase sobre blanco y un número
+  gigante en contorno detrás. Al pasar el mouse (escritorio), el número se llena
+  de negro desde abajo, como un líquido con una onda suave. En móvil es una lista.
+{%- endcomment -%}
+
+{%- liquid
+  assign sima_show = false
+  if section.settings.parent != blank and collection.handle == section.settings.parent and section.blocks.size > 0
+    assign sima_show = true
+  endif
+  assign sima_fallbacks = 'sima-objetivo-musculo.webp,sima-objetivo-fuerza.webp,sima-objetivo-recuperacion.webp' | split: ','
+-%}
+
+{%- if sima_show -%}
+  <div class="sima-objetivos">
+    <div class="sima-objetivos__wrap">
+      <div class="sima-objetivos__head">
+        <div>
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="sima-objetivos__eyebrow">{{ section.settings.eyebrow }}</p>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="sima-objetivos__title">{% render 'sima-outline-title', text: section.settings.heading %}</h2>
+          {%- endif -%}
+        </div>
+        {%- if section.settings.text != blank -%}
+          <p class="sima-objetivos__lead">{{ section.settings.text }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="sima-objetivos__grid">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign sima_col = block.settings.collection
+            assign sima_url = '#'
+            if sima_col != blank
+              assign sima_url = sima_col.url
+            endif
+            assign sima_name = block.settings.title | default: sima_col.title
+            assign sima_num = forloop.index
+            if sima_num < 10
+              assign sima_num = '0' | append: forloop.index
+            endif
+            assign sima_fallback = sima_fallbacks[forloop.index0]
+          -%}
+          <a class="sima-objetivos__card" href="{{ sima_url }}" {{ block.shopify_attributes }}>
+            <span class="sima-objetivos__media">
+              <span class="sima-objetivos__num" aria-hidden="true">{{ sima_num }}</span>
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 900 | image_tag: alt: '', loading: 'lazy', widths: '300, 500, 700, 900', sizes: '(min-width: 750px) 30vw, 110px' }}
+              {%- elsif sima_fallback != blank -%}
+                <img src="{{ sima_fallback | asset_url }}" alt="" loading="lazy" width="450" height="700">
+              {%- endif -%}
+            </span>
+            <span class="sima-objetivos__info">
+              <span class="sima-objetivos__row">
+                <span class="sima-objetivos__name">{{ sima_name }}</span>
+                {%- if sima_col != blank -%}
+                  <span class="sima-objetivos__count">
+                    {{- sima_col.products_count -}}
+                    <span> {{ section.settings.unit }}</span>
+                  </span>
+                {%- endif -%}
+              </span>
+              {%- if block.settings.text != blank -%}
+                <span class="sima-objetivos__cat">{{ block.settings.text }}</span>
+              {%- endif -%}
+              {%- if block.settings.link_label != blank -%}
+                <span class="sima-objetivos__link">
+                  {{- block.settings.link_label -}}
+                  <svg width="15" height="10" viewBox="0 0 15 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"/></svg>
+                </span>
+              {%- endif -%}
+            </span>
+            <svg class="sima-objetivos__go" width="15" height="10" viewBox="0 0 15 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"/></svg>
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .sima-objetivos {
+    background: #ffffff;
+    color: #121212;
+    padding-block: 4.5rem 5rem;
+  }
+
+  .sima-objetivos__wrap {
+    width: 100%;
+    max-width: var(--page-width);
+    margin-inline: auto;
+    padding-inline: var(--page-margin);
+  }
+
+  :where(.sima-objetivos) :where(p, h2) {
+    margin: 0;
+  }
+
+  .sima-objetivos__head {
+    display: grid;
+    gap: 18px;
+    margin-bottom: 32px;
+  }
+
+  .sima-objetivos__eyebrow {
+    color: rgb(18 18 18 / 0.62);
+    font-family: var(--font-body--family);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .sima-objetivos__title {
+    margin-top: 16px;
+    font-family: var(--font-heading--family);
+    font-size: clamp(2.4rem, 12vw, 4.5rem);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .sima-objetivos__title .sima-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px #121212;
+  }
+
+  .sima-objetivos__lead {
+    max-width: 34ch;
+    color: rgb(18 18 18 / 0.62);
+    font-family: var(--font-body--family);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* Móvil: lista de filas */
+  .sima-objetivos__grid {
+    display: grid;
+    border-top: 1px solid rgb(18 18 18 / 0.1);
+  }
+
+  .sima-objetivos__card {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid rgb(18 18 18 / 0.1);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .sima-objetivos__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+  }
+
+  .sima-objetivos__media img {
+    position: absolute;
+    left: 50%;
+    bottom: 6%;
+    z-index: 1;
+    width: auto;
+    max-width: none;
+    height: 88%;
+    transform: translateX(-50%);
+  }
+
+  .sima-objetivos__num {
+    display: none;
+  }
+
+  .sima-objetivos__info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .sima-objetivos__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .sima-objetivos__name {
+    font-family: var(--font-heading--family);
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .sima-objetivos__count {
+    color: rgb(18 18 18 / 0.62);
+    font-family: var(--font-body--family);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .sima-objetivos__count span {
+    display: none;
+  }
+
+  .sima-objetivos__cat {
+    margin-top: 8px;
+    color: rgb(18 18 18 / 0.62);
+    font-family: var(--font-body--family);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .sima-objetivos__link {
+    display: none;
+  }
+
+  .sima-objetivos__go {
+    color: #121212;
+  }
+
+  .sima-objetivos__card:focus-visible {
+    outline: 2px solid #121212;
+    outline-offset: 4px;
+  }
+
+  @media (hover: hover) {
+    .sima-objetivos__card:hover .sima-objetivos__name {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .sima-objetivos__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      border-top: 0;
+    }
+
+    .sima-objetivos__card {
+      grid-template-columns: 1fr;
+      gap: 0;
+      align-items: start;
+      padding: 0;
+      border-bottom: 0;
+    }
+
+    .sima-objetivos__media {
+      aspect-ratio: 5 / 6;
+    }
+
+    .sima-objetivos__media img {
+      bottom: 0;
+      height: 64%;
+    }
+
+    /* Número gigante en contorno. El relleno es un fondo con una onda,
+       recortado a la forma del texto: background-position-y sube el nivel
+       y background-position-x mueve la onda. */
+    .sima-objetivos__num {
+      position: absolute;
+      top: -0.1em;
+      right: 0;
+      left: 0;
+      display: block;
+      padding-block: 0.04em;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 200' preserveAspectRatio='none'%3E%3Cpath d='M0 100 Q30 90 60 100 T120 100 V200 H0Z' fill='%23121212'/%3E%3C/svg%3E");
+      background-position-x: 0%;
+      background-position-y: 0%;
+      background-repeat: repeat-x;
+      background-size: 60% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-family: var(--font-heading--family);
+      font-size: 22vw;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      text-align: center;
+      -webkit-text-stroke: 1px rgb(18 18 18 / 0.28);
+      transition:
+        background-position-y 0.9s cubic-bezier(0.22, 0.61, 0.36, 1),
+        -webkit-text-stroke-color 0.9s ease;
+      animation: sima-objetivos-wave 2.6s linear infinite;
+    }
+
+    .sima-objetivos__info {
+      padding-top: 22px;
+    }
+
+    .sima-objetivos__name {
+      font-size: 24px;
+    }
+
+    .sima-objetivos__count span {
+      display: inline;
+    }
+
+    .sima-objetivos__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      font-family: var(--font-body--family);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .sima-objetivos__go {
+      display: none;
+    }
+
+    .sima-objetivos__card:focus-visible .sima-objetivos__num {
+      background-position-y: 100%;
+      -webkit-text-stroke-color: #121212;
+    }
+  }
+
+  @media screen and (min-width: 750px) and (hover: hover) {
+    .sima-objetivos__card:hover .sima-objetivos__name {
+      text-decoration: none;
+    }
+
+    .sima-objetivos__card:hover .sima-objetivos__num {
+      background-position-y: 100%;
+      -webkit-text-stroke-color: #121212;
+    }
+
+    .sima-objetivos__card:hover .sima-objetivos__link {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 5px;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .sima-objetivos {
+      padding-block: 8rem 8.5rem;
+    }
+
+    .sima-objetivos__head {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 40px;
+      margin-bottom: 64px;
+    }
+
+    .sima-objetivos__title {
+      font-size: min(6.4vw, 92px);
+    }
+
+    .sima-objetivos__grid {
+      gap: 40px;
+    }
+
+    .sima-objetivos__info {
+      padding-top: 26px;
+    }
+
+    .sima-objetivos__name {
+      font-size: 28px;
+    }
+
+    .sima-objetivos__num {
+      font-size: min(21vw, 300px);
+    }
+  }
+
+  @keyframes sima-objetivos-wave {
+    to {
+      background-position-x: 150%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sima-objetivos__num {
+      animation: none;
+      transition-duration: 0.2s;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "SIMA — Por objetivo",
+  "tag": "section",
+  "class": "sima-objetivos-section",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Tres fichas con el envase y un número gigante detrás. Sale solo en la colección cuyo handle va en «Colección padre». Usa fotos PNG o WebP sin fondo; si no eliges foto, usa la de ejemplo."
+    },
+    {
+      "type": "text",
+      "id": "parent",
+      "label": "Colección padre (handle)",
+      "default": "suplementos"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Título pequeño",
+      "default": "Por objetivo"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "info": "La última palabra va en contorno.",
+      "default": "¿Qué buscas?"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texto",
+      "default": "Elige tu objetivo y te mostramos lo que necesitas, sin tener que conocer cada fórmula."
+    },
+    {
+      "type": "text",
+      "id": "unit",
+      "label": "Unidad del conteo",
+      "default": "productos"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "objetivo",
+      "name": "Objetivo",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Subcolección"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Objetivo",
+          "info": "Vacío usa el nombre de la subcolección."
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Descripción"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Texto del enlace",
+          "default": "Ver productos"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Foto del envase",
+          "info": "PNG o WebP sin fondo, recortado al envase."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SIMA — Por objetivo"
+    }
+  ]
+}
+{% endschema %}

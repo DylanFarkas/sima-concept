@@ -1142,6 +1142,50 @@
         "parent": "zapatos",
         "eyebrow": "Por disciplina"
       }
+    },
+    "sima_objetivos": {
+      "type": "sima-objetivos",
+      "blocks": {
+        "objetivo_1": {
+          "type": "objetivo",
+          "settings": {
+            "collection": "suplementos-proteina",
+            "title": "Músculo",
+            "text": "Proteína · whey, isolate y vegana",
+            "link_label": "Ver proteínas"
+          }
+        },
+        "objetivo_2": {
+          "type": "objetivo",
+          "settings": {
+            "collection": "suplementos-creatinas",
+            "title": "Fuerza",
+            "text": "Creatina · polvo, cápsulas y gomitas",
+            "link_label": "Ver creatinas"
+          }
+        },
+        "objetivo_3": {
+          "type": "objetivo",
+          "settings": {
+            "collection": "suplementos-aminoacidos",
+            "title": "Recuperación",
+            "text": "Aminoácidos · BCAA, EAA y electrolitos",
+            "link_label": "Ver aminoácidos"
+          }
+        }
+      },
+      "block_order": [
+        "objetivo_1",
+        "objetivo_2",
+        "objetivo_3"
+      ],
+      "settings": {
+        "parent": "suplementos",
+        "eyebrow": "Por objetivo",
+        "heading": "¿Qué buscas?",
+        "text": "Elige tu objetivo y te mostramos lo que necesitas, sin tener que conocer cada fórmula.",
+        "unit": "productos"
+      }
     }
   },
   "order": [
@@ -1154,6 +1198,7 @@
     "sima_audiencia",
     "sima_disciplinas",
     "sima_destacado",
+    "sima_objetivos",
     "sima_grilla",
     "main"
   ]
