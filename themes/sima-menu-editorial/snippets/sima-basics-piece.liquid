@@ -1,0 +1,55 @@
+{%- doc -%}
+  Una pieza del collage de SIMA — Todos los días: foto 3/4, número, nombre y precio.
+
+  @param {object} block - Bloque «Pieza» de la sección.
+  @param {number} number - Número que se muestra (1 a 4).
+  @param {string} position - main, left, top o bottom.
+{%- enddoc -%}
+{%- liquid
+  assign piece = block.settings.product
+  assign photo = block.settings.image
+  if photo == blank and piece != blank
+    assign photo = piece.featured_image
+  endif
+
+  assign label = block.settings.label
+  if label == blank and piece != blank
+    assign label = piece.title
+  endif
+
+  assign shown_number = number | prepend: '0' | slice: -2, 2
+
+  if position == 'main'
+    assign sizes = '(min-width: 990px) 46vw, 100vw'
+  else
+    assign sizes = '(min-width: 990px) 23vw, (min-width: 750px) 31vw, 58vw'
+  endif
+-%}
+
+{%- if piece != blank -%}
+  <a class="sima-basics__piece sima-basics__piece--{{ position }}" href="{{ piece.url }}" {{ block.shopify_attributes }}>
+{%- else -%}
+  <div class="sima-basics__piece sima-basics__piece--{{ position }}" {{ block.shopify_attributes }}>
+{%- endif -%}
+  <span class="sima-basics__photo">
+    {%- if photo != blank -%}
+      {{
+        photo
+        | image_url: width: 1600
+        | image_tag: alt: label, loading: 'lazy', widths: '400, 600, 800, 1000, 1200, 1600', sizes: sizes
+      }}
+    {%- endif -%}
+  </span>
+  {%- if label != blank -%}
+    <span class="sima-basics__caption">
+      <span class="sima-basics__name"><span class="sima-basics__num">{{ shown_number }}</span>{{ label }}</span>
+      {%- if piece != blank -%}
+        <span class="sima-basics__price">{{ piece.price | money }}</span>
+      {%- endif -%}
+    </span>
+  {%- endif -%}
+{%- if piece != blank -%}
+  </a>
+{%- else -%}
+  </div>
+{%- endif -%}

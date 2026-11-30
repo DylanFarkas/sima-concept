@@ -522,18 +522,26 @@
     "sima_basics": {
       "type": "sima-basics",
       "blocks": {
-        "camisilla": {
-          "type": "piece",
-          "settings": {
-            "product": "camisilla-basica",
-            "label": "",
-            "featured": false
-          }
-        },
         "leggins": {
           "type": "piece",
           "settings": {
             "product": "basics-leggins",
+            "label": "",
+            "featured": false
+          }
+        },
+        "pants": {
+          "type": "piece",
+          "settings": {
+            "product": "basics-pants",
+            "label": "",
+            "featured": false
+          }
+        },
+        "algodon": {
+          "type": "piece",
+          "settings": {
+            "product": "basics-algodon",
             "label": "",
             "featured": false
           }
@@ -549,8 +557,9 @@
         }
       },
       "block_order": [
-        "camisilla",
         "leggins",
+        "pants",
+        "algodon",
         "basics"
       ],
       "name": "SIMA — Todos los días",
@@ -558,11 +567,11 @@
         "eyebrow": "Línea Basics",
         "heading": "Para todos los días",
         "text": "Algodón, pants y camisillas para entrenar y para el resto del día. Lo esencial, sin ruido.",
-        "button_hombre": "Hombre",
+        "button_hombre": "Ver hombre",
         "collection_hombre": "hombre-basics",
-        "button_mujer": "Mujer",
+        "button_mujer": "Ver mujer",
         "collection_mujer": "mujer-basics",
-        "background": "#f2efe9"
+        "background": "#ffffff"
       }
     },
     "sima_equipo": {
