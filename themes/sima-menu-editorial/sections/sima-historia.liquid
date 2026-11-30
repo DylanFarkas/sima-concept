@@ -165,16 +165,11 @@
     background: #fff;
   }
 
-  .sima-historia p,
-  .sima-historia h1,
-  .sima-historia h2,
-  .sima-historia h3,
-  .sima-historia ol,
-  .sima-historia blockquote {
+  :where(.sima-historia) :where(p, h1, h2, h3, ol, blockquote) {
     margin: 0;
   }
 
-  .sima-historia ol {
+  :where(.sima-historia) ol {
     padding: 0;
     list-style: none;
   }
@@ -375,7 +370,7 @@
 
   .sima-historia__question-text {
     max-width: 18ch;
-    margin-top: 1.5rem;
+    margin-top: 2.5rem;
     font-family: var(--font-heading--family);
     font-size: clamp(2.5rem, 9vw, 6.5rem);
     font-weight: 700;
@@ -654,6 +649,7 @@
     }
 
     .sima-historia__question-text {
+      margin-top: 4rem;
       font-size: min(7.4vw, 7.5rem);
     }
 
