@@ -1,8 +1,4 @@
 <sima-nosotros>
-  {% liquid
-    assign conjunto = all_products['conjunto-adidas']
-    assign asics = all_products['asics-ff-turbo-hombre']
-  %}
   <section class="sima-nosotros__hero">
     <video autoplay muted loop playsinline preload="metadata" src="{{ 'sima-coleccion.mp4' | asset_url }}"></video>
     <div class="sima-nosotros__hero-copy">
@@ -15,31 +11,6 @@
     </div>
   </section>
 
-  <section class="sima-nosotros__start">
-    <div class="sima-nosotros__wrap">
-      <p class="sima-nosotros__statement">Sabemos que cada persona tiene un punto de partida diferente.</p>
-      <ul>
-        <li>
-          <img src="{{ 'sima-punto-1.webp' | asset_url }}" alt="" width="800" height="1000" loading="lazy">
-          <span>01</span>
-          <p>Algunos están comenzando.</p>
-        </li>
-        <li>
-          <img src="{{ 'sima-punto-2.webp' | asset_url }}" alt="" width="800" height="1000" loading="lazy">
-          <span>02</span>
-          <p>Otros quieren volver a entrenar.</p>
-        </li>
-        <li>
-          {% if conjunto.featured_image %}
-            {{ conjunto.featured_image | image_url: width: 900 | image_tag: alt: '', loading: 'lazy', widths: '400, 700, 900' }}
-          {% endif %}
-          <span>03</span>
-          <p>Otros llevan años haciendo del deporte parte de su vida.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
   <section class="sima-nosotros__paths">
     <div class="sima-nosotros__wrap">
       <div>
@@ -48,21 +19,51 @@
       </div>
       <ul>
         <li>
-          <img src="{{ 'camisa-basic-mujer.webp' | file_url }}" alt="" width="800" height="1000" loading="lazy">
+          <img
+            src="{{ 'sima-basics-home.jpg' | file_img_url: '900x' }}"
+            srcset="{{ 'sima-basics-home.jpg' | file_img_url: '500x' }} 500w, {{ 'sima-basics-home.jpg' | file_img_url: '900x' }} 900w, {{ 'sima-basics-home.jpg' | file_img_url: '1400x' }} 1400w"
+            sizes="(min-width: 990px) 30vw, (min-width: 750px) 50vw, 100vw"
+            alt="Mujer con camiseta café y pantalón blanco en casa"
+            width="800"
+            height="1000"
+            loading="lazy"
+          >
           <span>Ropa</span>
         </li>
         <li>
-          {% if asics.featured_image %}
-            {{ asics.featured_image | image_url: width: 900 | image_tag: alt: '', loading: 'lazy', widths: '400, 700, 900' }}
-          {% endif %}
+          <img
+            src="{{ 'sima-zapatillas-hombre1.jpg' | file_img_url: '900x' }}"
+            srcset="{{ 'sima-zapatillas-hombre1.jpg' | file_img_url: '500x' }} 500w, {{ 'sima-zapatillas-hombre1.jpg' | file_img_url: '900x' }} 900w, {{ 'sima-zapatillas-hombre1.jpg' | file_img_url: '1400x' }} 1400w"
+            sizes="(min-width: 990px) 30vw, (min-width: 750px) 50vw, 100vw"
+            alt="Hombre amarrándose zapatillas blancas en unas escaleras"
+            width="800"
+            height="1000"
+            loading="lazy"
+          >
           <span>Zapatillas</span>
         </li>
         <li>
-          <img src="{{ 'sima-ruta-accesorios.webp' | asset_url }}" alt="" width="800" height="1000" loading="lazy">
+          <img
+            src="{{ 'categoria-accesorios-img.png' | file_img_url: '900x' }}"
+            srcset="{{ 'categoria-accesorios-img.png' | file_img_url: '500x' }} 500w, {{ 'categoria-accesorios-img.png' | file_img_url: '900x' }} 900w, {{ 'categoria-accesorios-img.png' | file_img_url: '1400x' }} 1400w"
+            sizes="(min-width: 990px) 30vw, (min-width: 750px) 50vw, 100vw"
+            alt="Termo Stanley crema sobre una roca en el bosque"
+            width="800"
+            height="1000"
+            loading="lazy"
+          >
           <span>Accesorios</span>
         </li>
         <li>
-          <img src="{{ 'sima-ruta-tech.webp' | asset_url }}" alt="" width="800" height="1000" loading="lazy">
+          <img
+            src="{{ 'categoria-tech-img.jpg' | file_img_url: '900x' }}"
+            srcset="{{ 'categoria-tech-img.jpg' | file_img_url: '500x' }} 500w, {{ 'categoria-tech-img.jpg' | file_img_url: '900x' }} 900w, {{ 'categoria-tech-img.jpg' | file_img_url: '1400x' }} 1400w"
+            sizes="(min-width: 990px) 30vw, (min-width: 750px) 50vw, 100vw"
+            alt="Reloj, audífonos de diadema y audífonos inalámbricos sobre fondo gris"
+            width="800"
+            height="1000"
+            loading="lazy"
+          >
           <span>Tecnología</span>
         </li>
       </ul>
@@ -159,10 +160,8 @@
   }
 
   .sima-nosotros__hero h1,
-  .sima-nosotros__statement,
   .sima-nosotros__paths h2,
-  .sima-nosotros__life,
-  .sima-nosotros__start li p {
+  .sima-nosotros__life {
     font-family: var(--font-heading--family);
     font-weight: 700;
     text-transform: uppercase;
@@ -185,34 +184,18 @@
     -webkit-text-stroke: 1.5px #fff;
   }
 
-  .sima-nosotros__start {
-    background: #f2efe9;
-    color: #121212;
-  }
-
-  .sima-nosotros__start .sima-nosotros__wrap,
   .sima-nosotros__paths .sima-nosotros__wrap,
   .sima-nosotros__belief .sima-nosotros__wrap {
     padding-block: 5rem;
   }
 
   @media (min-width: 990px) {
-    .sima-nosotros__start .sima-nosotros__wrap,
-    .sima-nosotros__paths .sima-nosotros__wrap,
+      .sima-nosotros__paths .sima-nosotros__wrap,
     .sima-nosotros__belief .sima-nosotros__wrap {
       padding-block: 8rem;
     }
   }
 
-  .sima-nosotros__statement {
-    max-width: 22ch;
-    margin: 0;
-    font-size: clamp(2.25rem, 5.4vw, 5rem);
-    line-height: 0.95;
-    letter-spacing: -0.015em;
-  }
-
-  .sima-nosotros__start ul,
   .sima-nosotros__paths ul {
     display: grid;
     gap: 2.5rem;
@@ -222,44 +205,21 @@
   }
 
   @media (min-width: 750px) {
-    .sima-nosotros__start ul,
-    .sima-nosotros__paths ul {
+      .sima-nosotros__paths ul {
       grid-template-columns: 1fr 1fr;
       gap: 1.25rem;
     }
   }
 
-  .sima-nosotros__start li,
   .sima-nosotros__paths li {
     position: relative;
   }
 
-  .sima-nosotros__start img,
   .sima-nosotros__paths img {
     display: block;
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-  }
-
-  .sima-nosotros__start li span {
-    position: absolute;
-    top: 1rem;
-    left: 1rem;
-    padding: 0.4rem 0.6rem;
-    background: #f2efe9;
-    font-family: var(--font-heading--family);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-  }
-
-  .sima-nosotros__start li p {
-    margin: 1.25rem 0 0;
-    padding-top: 1.25rem;
-    border-top: 2px solid #121212;
-    font-size: clamp(1.375rem, 2.2vw, 2rem);
-    line-height: 1.02;
   }
 
   .sima-nosotros__paths {
