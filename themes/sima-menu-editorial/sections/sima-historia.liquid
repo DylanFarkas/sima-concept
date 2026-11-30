@@ -1,0 +1,797 @@
+{%- comment -%}
+  SIMA — Historia. Página «Nuestra historia» en capítulos:
+  portada oscura, cómo nace SIMA (capítulos con foto), la pregunta en banda
+  oscura, el nacimiento con la cita, los valores y un cierre con enlaces.
+{%- endcomment -%}
+
+{%- liquid
+  assign chapter_count = 0
+  assign value_count = 0
+  for block in section.blocks
+    if block.type == 'chapter'
+      assign chapter_count = chapter_count | plus: 1
+    elsif block.type == 'value'
+      assign value_count = value_count | plus: 1
+    endif
+  endfor
+-%}
+
+<div class="sima-historia">
+
+  {%- comment -%} 1 · Portada {%- endcomment -%}
+  <section class="sima-historia__hero">
+    <div class="sima-historia__wrap sima-historia__hero-grid">
+      <div class="sima-historia__hero-text">
+        <p class="sima-historia__eyebrow">{{ section.settings.hero_eyebrow }}</p>
+        <h1 class="sima-historia__hero-title">{% render 'sima-outline-title', text: section.settings.hero_title %}</h1>
+        <div class="sima-historia__hero-copy">
+          {{ section.settings.hero_text }}
+          {%- if section.settings.hero_sign != blank -%}
+            <p class="sima-historia__sign">{{ section.settings.hero_sign }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="sima-historia__photo sima-historia__hero-photo">
+        {%- render 'sima-historia-img', image: section.settings.hero_image, fallback: 'sima-historia-hero.jpg', sizes: '(min-width: 990px) 42vw, 100vw', eager: true -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} 2 · Cómo nace SIMA {%- endcomment -%}
+  <section class="sima-historia__origin">
+    <div class="sima-historia__wrap">
+      <header class="sima-historia__head">
+        <p class="sima-historia__eyebrow">{{ section.settings.origin_eyebrow }}</p>
+        <h2 class="sima-historia__h2">{{ section.settings.origin_title }}</h2>
+        {%- if section.settings.origin_lead != blank -%}
+          <p class="sima-historia__lead">{{ section.settings.origin_lead }}</p>
+        {%- endif -%}
+      </header>
+
+      <ol class="sima-historia__chapters">
+        {%- assign chapter_index = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type != 'chapter' -%}{%- continue -%}{%- endif -%}
+          {%- assign chapter_index = chapter_index | plus: 1 -%}
+          {%- assign number = chapter_index | prepend: '0' | slice: -2, 2 -%}
+          {%- assign fallback = 'sima-historia-' | append: block.settings.fallback | append: '.jpg' -%}
+          <li class="sima-historia__chapter{% if chapter_index == 2 or chapter_index == 4 %} is-flipped{% endif %}" {{ block.shopify_attributes }}>
+            <div class="sima-historia__photo sima-historia__chapter-photo">
+              {%- render 'sima-historia-img', image: block.settings.image, fallback: fallback, sizes: '(min-width: 990px) 40vw, 100vw' -%}
+            </div>
+            <div class="sima-historia__chapter-text">
+              <span class="sima-historia__num" aria-hidden="true">{{ number }}</span>
+              <h3 class="sima-historia__h3">{{ block.settings.title }}</h3>
+              <div class="sima-historia__rte">{{ block.settings.text }}</div>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </section>
+
+  {%- comment -%} 3 · La pregunta {%- endcomment -%}
+  <section class="sima-historia__question">
+    <div class="sima-historia__wrap">
+      <p class="sima-historia__eyebrow">{{ section.settings.question_intro }}</p>
+      <p class="sima-historia__question-text">{% render 'sima-outline-title', text: section.settings.question %}</p>
+    </div>
+  </section>
+
+  {%- comment -%} 4 · Nace SIMA {%- endcomment -%}
+  <section class="sima-historia__born">
+    <div class="sima-historia__wrap sima-historia__born-grid">
+      <div class="sima-historia__photo sima-historia__born-photo">
+        {%- render 'sima-historia-img', image: section.settings.born_image, fallback: 'sima-historia-nace.jpg', sizes: '(min-width: 990px) 40vw, 100vw' -%}
+      </div>
+      <div class="sima-historia__born-text">
+        <h2 class="sima-historia__h2">{{ section.settings.born_title }}</h2>
+        <p class="sima-historia__lead">{{ section.settings.born_text }}</p>
+        {%- if section.settings.quote != blank -%}
+          <blockquote class="sima-historia__quote">
+            <p>“{{ section.settings.quote }}”</p>
+          </blockquote>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} 5 · Valores {%- endcomment -%}
+  {%- if value_count > 0 -%}
+    <section class="sima-historia__values">
+      <div class="sima-historia__wrap sima-historia__values-grid">
+        <div class="sima-historia__values-side">
+          <p class="sima-historia__eyebrow">{{ value_count | prepend: '0' | slice: -2, 2 }} valores</p>
+          <h2 class="sima-historia__h2">{{ section.settings.values_title }}</h2>
+          <div class="sima-historia__photo sima-historia__values-photo">
+            {%- render 'sima-historia-img', image: section.settings.values_image, fallback: 'sima-historia-valores.jpg', sizes: '(min-width: 990px) 30vw, 100vw' -%}
+          </div>
+        </div>
+        <ol class="sima-historia__value-list">
+          {%- assign value_index = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type != 'value' -%}{%- continue -%}{%- endif -%}
+            {%- assign value_index = value_index | plus: 1 -%}
+            <li class="sima-historia__value" {{ block.shopify_attributes }}>
+              <span class="sima-historia__value-num">{{ value_index | prepend: '0' | slice: -2, 2 }}</span>
+              <h3 class="sima-historia__value-name">{{ block.settings.title }}</h3>
+              <p class="sima-historia__value-text">{{ block.settings.text }}</p>
+            </li>
+          {%- endfor -%}
+        </ol>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} 6 · Cierre {%- endcomment -%}
+  <section class="sima-historia__close">
+    <div class="sima-historia__wrap sima-historia__close-grid">
+      <div class="sima-historia__photo sima-historia__close-photo">
+        {%- render 'sima-historia-img', image: section.settings.close_image, fallback: 'sima-historia-proceso.jpg', sizes: '(min-width: 990px) 34vw, 100vw' -%}
+      </div>
+      <div class="sima-historia__close-text">
+        <p class="sima-historia__eyebrow">{{ section.settings.close_eyebrow }}</p>
+        <h2 class="sima-historia__close-title">{% render 'sima-outline-title', text: section.settings.close_title %}</h2>
+        <div class="sima-historia__links">
+          {%- for i in (1..3) -%}
+            {%- liquid
+              assign label_key = 'link_' | append: i | append: '_label'
+              assign url_key = 'link_' | append: i | append: '_url'
+              assign link_label = section.settings[label_key]
+              assign link_url = section.settings[url_key]
+            -%}
+            {%- if link_label != blank and link_url != blank -%}
+              <a class="sima-historia__link" href="{{ link_url }}">
+                <span>{{ link_label }}</span>
+                <svg width="15" height="10" viewBox="0 0 15 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"/></svg>
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+{% stylesheet %}
+  .sima-historia {
+    --h-ink: #121212;
+    --h-cream: #f2efe9;
+    --h-sand: #bcb1a6;
+    --h-muted: rgb(18 18 18 / 0.64);
+    --h-line: rgb(18 18 18 / 0.14);
+    color: var(--h-ink);
+    background: #fff;
+  }
+
+  .sima-historia p,
+  .sima-historia h1,
+  .sima-historia h2,
+  .sima-historia h3,
+  .sima-historia ol,
+  .sima-historia blockquote {
+    margin: 0;
+  }
+
+  .sima-historia ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  .sima-historia__wrap {
+    width: 100%;
+    max-width: var(--page-width);
+    margin-inline: auto;
+    padding-inline: var(--page-margin);
+  }
+
+  .sima-historia__eyebrow {
+    font-family: var(--font-body--family);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .sima-historia .sima-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px currentColor;
+  }
+
+  .sima-historia__photo {
+    position: relative;
+    overflow: hidden;
+    background: #e6e1d8;
+  }
+
+  .sima-historia__photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .sima-historia__h2 {
+    font-family: var(--font-heading--family);
+    font-size: clamp(2.25rem, 7vw, 4.25rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .sima-historia__lead {
+    max-width: 40ch;
+    color: var(--h-muted);
+    font-family: var(--font-body--family);
+    font-size: 16px;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  /* 1 · Portada */
+  .sima-historia__hero {
+    background: var(--h-ink);
+    color: #fff;
+    padding-block: 3.5rem 4rem;
+  }
+
+  .sima-historia__hero .sima-outline {
+    -webkit-text-stroke-color: var(--h-sand);
+  }
+
+  .sima-historia__hero-grid {
+    display: grid;
+    gap: 2.75rem;
+  }
+
+  .sima-historia__hero .sima-historia__eyebrow {
+    color: var(--h-sand);
+  }
+
+  .sima-historia__hero-title {
+    margin-top: 1.25rem;
+    font-family: var(--font-heading--family);
+    font-size: clamp(3rem, 13vw, 7.5rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+
+  .sima-historia__hero-copy {
+    display: grid;
+    gap: 1rem;
+    max-width: 44ch;
+    margin-top: 2rem;
+    color: rgb(255 255 255 / 0.72);
+    font-family: var(--font-body--family);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .sima-historia__hero-copy p {
+    margin: 0;
+  }
+
+  .sima-historia .sima-historia__sign {
+    margin-top: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(255 255 255 / 0.16);
+    color: #fff;
+    font-family: var(--font-heading--family);
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .sima-historia__hero-photo {
+    aspect-ratio: 4 / 5;
+  }
+
+  /* 2 · Cómo nace SIMA */
+  .sima-historia__origin {
+    padding-block: 5rem;
+  }
+
+  .sima-historia__head {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .sima-historia__chapters {
+    display: grid;
+    gap: 4rem;
+  }
+
+  .sima-historia__chapter {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .sima-historia__chapter-photo {
+    aspect-ratio: 4 / 5;
+  }
+
+  .sima-historia__chapter-text {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+  }
+
+  .sima-historia__num {
+    display: block;
+    color: transparent;
+    font-family: var(--font-heading--family);
+    font-size: 4.5rem;
+    font-weight: 700;
+    line-height: 0.9;
+    -webkit-text-stroke: 1.5px var(--h-ink);
+  }
+
+  .sima-historia__h3 {
+    font-family: var(--font-heading--family);
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .sima-historia__rte {
+    display: grid;
+    gap: 1rem;
+    max-width: 46ch;
+    color: var(--h-muted);
+    font-family: var(--font-body--family);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .sima-historia__rte p {
+    margin: 0;
+  }
+
+  /* 3 · La pregunta */
+  .sima-historia__question {
+    background: var(--h-ink);
+    color: #fff;
+    padding-block: 5rem;
+  }
+
+  .sima-historia__question .sima-historia__eyebrow {
+    color: var(--h-sand);
+  }
+
+  .sima-historia__question .sima-outline {
+    -webkit-text-stroke-color: var(--h-sand);
+  }
+
+  .sima-historia__question-text {
+    max-width: 18ch;
+    margin-top: 1.5rem;
+    font-family: var(--font-heading--family);
+    font-size: clamp(2.5rem, 9vw, 6.5rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 0.98;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  /* 4 · Nace SIMA */
+  .sima-historia__born {
+    background: var(--h-cream);
+    padding-block: 5rem;
+  }
+
+  .sima-historia__born-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .sima-historia__born-photo {
+    aspect-ratio: 4 / 5;
+  }
+
+  .sima-historia__born-text {
+    display: grid;
+    align-content: center;
+    gap: 1.5rem;
+  }
+
+  .sima-historia__quote {
+    margin-top: 1.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--h-line);
+  }
+
+  .sima-historia__quote p {
+    font-family: var(--font-heading--family);
+    font-size: clamp(1.5rem, 4.6vw, 2.25rem);
+    font-weight: 500;
+    letter-spacing: 0.005em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  /* 5 · Valores */
+  .sima-historia__values {
+    padding-block: 5rem;
+  }
+
+  .sima-historia__values-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .sima-historia__values-side {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+  }
+
+  .sima-historia__values-photo {
+    display: none;
+    aspect-ratio: 4 / 5;
+    margin-top: 1.25rem;
+  }
+
+  .sima-historia__value-list {
+    border-bottom: 1px solid var(--h-line);
+  }
+
+  .sima-historia__value {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.5rem 0.75rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--h-line);
+  }
+
+  .sima-historia__value-num {
+    padding-top: 0.45rem;
+    color: var(--h-muted);
+    font-family: var(--font-body--family);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+  }
+
+  .sima-historia__value-name {
+    font-family: var(--font-heading--family);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .sima-historia__value-text {
+    grid-column: 2;
+    max-width: 52ch;
+    color: var(--h-muted);
+    font-family: var(--font-body--family);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* 6 · Cierre */
+  .sima-historia__close {
+    background: var(--h-ink);
+    color: #fff;
+    padding-block: 4.5rem;
+  }
+
+  .sima-historia__close .sima-historia__eyebrow {
+    color: var(--h-sand);
+  }
+
+  .sima-historia__close .sima-outline {
+    -webkit-text-stroke-color: var(--h-sand);
+  }
+
+  .sima-historia__close-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .sima-historia__close-photo {
+    aspect-ratio: 4 / 5;
+  }
+
+  .sima-historia__close-text {
+    display: grid;
+    align-content: center;
+    gap: 1.5rem;
+  }
+
+  .sima-historia__close-title {
+    font-family: var(--font-heading--family);
+    font-size: clamp(2.75rem, 10vw, 6rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .sima-historia__links {
+    margin-top: 1rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.16);
+  }
+
+  .sima-historia__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1.125rem;
+    border-top: 1px solid rgb(255 255 255 / 0.16);
+    color: #fff;
+    font-family: var(--font-heading--family);
+    font-size: 1.375rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 200ms ease;
+  }
+
+  .sima-historia__link:hover {
+    color: var(--h-sand);
+  }
+
+  .sima-historia__link:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .sima-historia__hero {
+      padding-block: 5rem 6rem;
+    }
+
+    .sima-historia__origin,
+    .sima-historia__born,
+    .sima-historia__values {
+      padding-block: 7rem;
+    }
+
+    .sima-historia__question {
+      padding-block: 7rem;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .sima-historia__hero-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: end;
+      column-gap: 24px;
+    }
+
+    .sima-historia__hero-text {
+      grid-column: 1 / span 7;
+      padding-bottom: 0.5rem;
+    }
+
+    .sima-historia__hero-title {
+      font-size: min(8.4vw, 8rem);
+    }
+
+    .sima-historia__hero-photo {
+      grid-column: 8 / span 5;
+    }
+
+    .sima-historia__origin {
+      padding-block: 9rem;
+    }
+
+    .sima-historia__head {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: end;
+      column-gap: 24px;
+      margin-bottom: 6rem;
+    }
+
+    .sima-historia__head .sima-historia__eyebrow {
+      grid-column: 1 / -1;
+    }
+
+    .sima-historia__head .sima-historia__h2 {
+      grid-column: 1 / span 7;
+    }
+
+    .sima-historia__head .sima-historia__lead {
+      grid-column: 9 / span 4;
+    }
+
+    .sima-historia__chapters {
+      gap: 7rem;
+    }
+
+    .sima-historia__chapter {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: center;
+      column-gap: 24px;
+    }
+
+    .sima-historia__chapter-photo {
+      grid-column: 1 / span 5;
+      grid-row: 1;
+    }
+
+    .sima-historia__chapter-text {
+      grid-column: 7 / span 5;
+      grid-row: 1;
+    }
+
+    .sima-historia__chapter.is-flipped .sima-historia__chapter-photo {
+      grid-column: 8 / span 5;
+    }
+
+    .sima-historia__chapter.is-flipped .sima-historia__chapter-text {
+      grid-column: 2 / span 5;
+    }
+
+    .sima-historia__num {
+      font-size: 7rem;
+    }
+
+    .sima-historia__h3 {
+      font-size: 2.5rem;
+    }
+
+    .sima-historia__question {
+      padding-block: 10rem;
+    }
+
+    .sima-historia__question-text {
+      font-size: min(7.4vw, 7.5rem);
+    }
+
+    .sima-historia__born-grid,
+    .sima-historia__values-grid,
+    .sima-historia__close-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+    }
+
+    .sima-historia__born-photo {
+      grid-column: 1 / span 5;
+    }
+
+    .sima-historia__born-text {
+      grid-column: 7 / span 6;
+    }
+
+    .sima-historia__values {
+      padding-block: 9rem;
+    }
+
+    .sima-historia__values-side {
+      grid-column: 1 / span 4;
+    }
+
+    .sima-historia__values-photo {
+      display: block;
+    }
+
+    .sima-historia__value-list {
+      grid-column: 6 / span 7;
+    }
+
+    .sima-historia__value {
+      grid-template-columns: 4rem minmax(0, 15rem) 1fr;
+      align-items: baseline;
+      padding-block: 2.25rem;
+    }
+
+    .sima-historia__value-name {
+      font-size: 2.5rem;
+    }
+
+    .sima-historia__value-text {
+      grid-column: 3;
+    }
+
+    .sima-historia__close {
+      padding-block: 6rem;
+    }
+
+    .sima-historia__close-photo {
+      grid-column: 1 / span 4;
+    }
+
+    .sima-historia__close-text {
+      grid-column: 6 / span 7;
+    }
+
+    .sima-historia__links {
+      max-width: 34rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "SIMA — Historia",
+  "tag": "section",
+  "class": "sima-historia-section",
+  "settings": [
+    { "type": "header", "content": "Portada" },
+    { "type": "text", "id": "hero_eyebrow", "label": "Antetítulo", "default": "Nuestra historia" },
+    { "type": "text", "id": "hero_title", "label": "Título", "info": "La última palabra va en contorno.", "default": "Donde comienza un estilo de vida" },
+    { "type": "richtext", "id": "hero_text", "label": "Texto", "default": "<p>SIMA nace de una historia de disciplina, deporte y servicio. Creemos que comenzar a cuidar de ti no debería ser complicado.</p>" },
+    { "type": "text", "id": "hero_sign", "label": "Firma", "default": "Bienvenido a la historia de SIMA." },
+    { "type": "image_picker", "id": "hero_image", "label": "Foto", "info": "Vacía: usa la foto por defecto." },
+    { "type": "header", "content": "Cómo nace SIMA" },
+    { "type": "text", "id": "origin_eyebrow", "label": "Antetítulo", "default": "¿Cómo nace SIMA?" },
+    { "type": "text", "id": "origin_title", "label": "Título", "default": "Una historia que comenzó mucho antes de SIMA" },
+    { "type": "textarea", "id": "origin_lead", "label": "Bajada", "default": "Antes de existir SIMA, ya existía una pasión: servir y hacer las cosas bien." },
+    { "type": "header", "content": "La pregunta" },
+    { "type": "text", "id": "question_intro", "label": "Antetítulo", "default": "Y en ese proceso apareció una pregunta" },
+    { "type": "textarea", "id": "question", "label": "Pregunta", "info": "La última palabra va en contorno.", "default": "¿Cuántas personas quieren comenzar, pero no saben por dónde hacerlo?" },
+    { "type": "header", "content": "Nace SIMA" },
+    { "type": "text", "id": "born_title", "label": "Título", "default": "De esa necesidad nace SIMA." },
+    { "type": "textarea", "id": "born_text", "label": "Texto", "default": "Una marca creada para que el deporte sea más fácil de comenzar, más fácil de entender y más bonito de vivir." },
+    { "type": "textarea", "id": "quote", "label": "Cita", "default": "No queremos que simplemente compres para entrenar. Queremos que entiendas lo que estás haciendo y encuentres en el deporte un estilo de vida." },
+    { "type": "image_picker", "id": "born_image", "label": "Foto", "info": "Vacía: usa la foto por defecto." },
+    { "type": "header", "content": "Valores" },
+    { "type": "text", "id": "values_title", "label": "Título", "default": "Nuestros valores" },
+    { "type": "image_picker", "id": "values_image", "label": "Foto", "info": "Solo en escritorio. Vacía: usa la foto por defecto." },
+    { "type": "header", "content": "Cierre" },
+    { "type": "text", "id": "close_eyebrow", "label": "Antetítulo", "default": "Tu proceso" },
+    { "type": "text", "id": "close_title", "label": "Título", "info": "La última palabra va en contorno.", "default": "Empieza, avanza y disfruta" },
+    { "type": "text", "id": "link_1_label", "label": "Enlace 1", "default": "Hombre" },
+    { "type": "url", "id": "link_1_url", "label": "Destino 1" },
+    { "type": "text", "id": "link_2_label", "label": "Enlace 2", "default": "Mujer" },
+    { "type": "url", "id": "link_2_url", "label": "Destino 2" },
+    { "type": "text", "id": "link_3_label", "label": "Enlace 3", "default": "Zapatillas" },
+    { "type": "url", "id": "link_3_url", "label": "Destino 3" },
+    { "type": "image_picker", "id": "close_image", "label": "Foto", "info": "Vacía: usa la foto por defecto." }
+  ],
+  "blocks": [
+    {
+      "type": "chapter",
+      "name": "Capítulo",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Título" },
+        { "type": "richtext", "id": "text", "label": "Texto" },
+        { "type": "image_picker", "id": "image", "label": "Foto" },
+        {
+          "type": "select",
+          "id": "fallback",
+          "label": "Foto por defecto",
+          "info": "Se usa si no eliges una foto.",
+          "options": [
+            { "value": "servir", "label": "Prendas" },
+            { "value": "deporte", "label": "Pista" },
+            { "value": "empezar", "label": "Gimnasio" },
+            { "value": "proceso", "label": "Zapatillas" }
+          ],
+          "default": "servir"
+        }
+      ]
+    },
+    {
+      "type": "value",
+      "name": "Valor",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Nombre" },
+        { "type": "textarea", "id": "text", "label": "Texto" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "SIMA — Historia" }
+  ]
+}
+{% endschema %}

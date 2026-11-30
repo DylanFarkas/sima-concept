@@ -1,0 +1,104 @@
+{
+  "sections": {
+    "main": {
+      "type": "sima-historia",
+      "blocks": {
+        "cap-servir": {
+          "type": "chapter",
+          "settings": {
+            "title": "Servir",
+            "fallback": "servir",
+            "text": "<p>Su fundadora creció en una familia de comerciantes. Desde muy pequeña aprendió a escuchar, entender y acompañar a cada cliente.</p><p>Descubrió que una buena experiencia no termina en una compra: comienza cuando realmente entiendes lo que la persona necesita.</p>"
+          }
+        },
+        "cap-deporte": {
+          "type": "chapter",
+          "settings": {
+            "title": "El deporte",
+            "fallback": "deporte",
+            "text": "<p>Con los años, el deporte se convirtió en otra parte fundamental de su vida.</p><p>Baloncesto, fútbol, atletismo, salsa artística y después el gimnasio fueron los escenarios donde descubrió algo que hoy es la esencia de SIMA: la disciplina se construye todos los días.</p>"
+          }
+        },
+        "cap-empezar": {
+          "type": "chapter",
+          "settings": {
+            "title": "Empezar",
+            "fallback": "empezar",
+            "text": "<p>Durante la pandemia comenzó a entrenar desde casa. No sabía mucho, pero comenzó.</p><p>Después llegaron los gimnasios, las preguntas, la investigación y las ganas de entender cada vez más el mundo deportivo: qué zapatos usar, qué ropa elegir, qué accesorios necesitaba de verdad y cómo sacarles provecho.</p>"
+          }
+        },
+        "valor-servicio": {
+          "type": "value",
+          "settings": {
+            "title": "Servicio",
+            "text": "Escuchamos antes de recomendar. Queremos entender tus necesidades para acompañarte de la mejor manera."
+          }
+        },
+        "valor-disciplina": {
+          "type": "value",
+          "settings": {
+            "title": "Disciplina",
+            "text": "Creemos en la constancia y en esos pequeños esfuerzos que, repetidos todos los días, construyen grandes cambios."
+          }
+        },
+        "valor-educacion": {
+          "type": "value",
+          "settings": {
+            "title": "Educación",
+            "text": "No se trata solo de vender un producto. Queremos ayudarte a entender qué necesitas, por qué lo necesitas y cómo puede aportar a tu proceso."
+          }
+        },
+        "valor-bienestar": {
+          "type": "value",
+          "settings": {
+            "title": "Bienestar",
+            "text": "El deporte es una herramienta para cuidar el cuerpo, fortalecer la mente y construir mejores hábitos."
+          }
+        },
+        "valor-pasion": {
+          "type": "value",
+          "settings": {
+            "title": "Pasión",
+            "text": "Nos mueve el amor por el deporte, por las personas y por hacer cada cosa con intención."
+          }
+        }
+      },
+      "block_order": [
+        "cap-servir",
+        "cap-deporte",
+        "cap-empezar",
+        "valor-servicio",
+        "valor-disciplina",
+        "valor-educacion",
+        "valor-bienestar",
+        "valor-pasion"
+      ],
+      "settings": {
+        "hero_eyebrow": "Nuestra historia",
+        "hero_title": "Donde comienza un estilo de vida",
+        "hero_text": "<p>SIMA nace de una historia de disciplina, deporte y servicio. Creemos que comenzar a cuidar de ti no debería ser complicado.</p><p>Por eso creamos un espacio donde encuentres lo que necesitas para empezar, avanzar y disfrutar tu proceso deportivo.</p>",
+        "hero_sign": "Bienvenido a la historia de SIMA.",
+        "origin_eyebrow": "¿Cómo nace SIMA?",
+        "origin_title": "Una historia que comenzó mucho antes de SIMA",
+        "origin_lead": "Antes de existir SIMA, ya existía una pasión: servir y hacer las cosas bien.",
+        "question_intro": "Y en ese proceso apareció una pregunta",
+        "question": "¿Cuántas personas quieren comenzar, pero no saben por dónde hacerlo?",
+        "born_title": "De esa necesidad nace SIMA.",
+        "born_text": "Una marca creada para que el deporte sea más fácil de comenzar, más fácil de entender y más bonito de vivir.",
+        "quote": "No queremos que simplemente compres para entrenar. Queremos que entiendas lo que estás haciendo y encuentres en el deporte un estilo de vida.",
+        "values_title": "Nuestros valores",
+        "close_eyebrow": "Tu proceso",
+        "close_title": "Empieza, avanza y disfruta",
+        "link_1_label": "Hombre",
+        "link_1_url": "shopify://collections/hombre",
+        "link_2_label": "Mujer",
+        "link_2_url": "shopify://collections/mujer",
+        "link_3_label": "Zapatillas",
+        "link_3_url": "shopify://collections/zapatos"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

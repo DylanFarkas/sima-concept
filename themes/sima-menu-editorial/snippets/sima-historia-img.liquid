@@ -1,0 +1,20 @@
+{%- doc -%}
+  Foto de la página Historia. Usa la imagen elegida en el editor; si está vacía,
+  usa la foto por defecto guardada en los recursos del tema.
+
+  @param {image} [image] - Imagen elegida en el editor.
+  @param {string} fallback - Archivo en assets/ (por ejemplo sima-historia-hero.jpg).
+  @param {string} sizes - Atributo sizes.
+  @param {boolean} [eager] - Carga inmediata (solo la primera foto).
+{%- enddoc -%}
+{%- liquid
+  assign loading = 'lazy'
+  if eager
+    assign loading = 'eager'
+  endif
+-%}
+{%- if image != blank -%}
+  {{ image | image_url: width: 1600 | image_tag: alt: '', loading: loading, widths: '500, 800, 1100, 1400, 1600', sizes: sizes }}
+{%- else -%}
+  <img src="{{ fallback | asset_url }}" alt="" loading="{{ loading }}" width="975" height="1300">
+{%- endif -%}

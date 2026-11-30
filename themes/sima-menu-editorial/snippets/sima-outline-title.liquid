@@ -1,0 +1,12 @@
+{%- doc -%}
+  Título con la última palabra en contorno (regla de marca para frases gigantes).
+
+  @param {string} text - Texto del título.
+{%- enddoc -%}
+{%- liquid
+  assign clean = text | strip
+  assign last_word = clean | split: ' ' | last
+  assign lead_size = clean.size | minus: last_word.size
+  assign lead = clean | slice: 0, lead_size | strip
+-%}
+{%- if lead != blank -%}{{ lead }} {% endif -%}<span class="sima-outline">{{ last_word }}</span>
