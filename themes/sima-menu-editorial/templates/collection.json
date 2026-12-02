@@ -40,7 +40,7 @@
             "handle": "zapatos",
             "title": "Zapatillas",
             "text": "Ligereza y soporte en cada kilómetro.",
-            "image": "shopify://shop_images/zapatillas-hero3.png",
+            "image": "shopify://shop_images/zapatillas-hero4.jpg",
             "image_position": "center",
             "image_position_mobile": ""
           }
@@ -146,11 +146,31 @@
             "tone": "dark"
           }
         },
+        "mujer_camisetas": {
+          "type": "subcoleccion",
+          "settings": {
+            "handle": "mujer-camisetas",
+            "title": "Camisetas",
+            "parent_label": "Mujer",
+            "parent_handle": "mujer",
+            "tone": "light"
+          }
+        },
         "mujer_pantalonetas": {
           "type": "subcoleccion",
           "settings": {
             "handle": "mujer-pantalonetas",
             "title": "Pantalonetas",
+            "parent_label": "Mujer",
+            "parent_handle": "mujer",
+            "tone": "light"
+          }
+        },
+        "mujer_sudaderas": {
+          "type": "subcoleccion",
+          "settings": {
+            "handle": "mujer-sudaderas",
+            "title": "Sudaderas",
             "parent_label": "Mujer",
             "parent_handle": "mujer",
             "tone": "light"
@@ -314,26 +334,6 @@
             "parent_label": "Accesorios",
             "parent_handle": "accesorios",
             "tone": "dark"
-          }
-        },
-        "mujer_camisetas": {
-          "type": "subcoleccion",
-          "settings": {
-            "handle": "mujer-camisetas",
-            "title": "Camisetas",
-            "parent_label": "Mujer",
-            "parent_handle": "mujer",
-            "tone": "light"
-          }
-        },
-        "mujer_sudaderas": {
-          "type": "subcoleccion",
-          "settings": {
-            "handle": "mujer-sudaderas",
-            "title": "Sudaderas",
-            "parent_label": "Mujer",
-            "parent_handle": "mujer",
-            "tone": "light"
           }
         },
         "zapatos_running": {
@@ -598,149 +598,6 @@
         "padding-block-end": 48
       }
     },
-    "sima_explora": {
-      "type": "sima-explora",
-      "blocks": {
-        "accesorios_entrenamiento": {
-          "type": "panel",
-          "settings": {
-            "parent": "accesorios",
-            "collection": "accesorios-entrenamiento",
-            "title": "Entrenamiento",
-            "text": "Straps, calleras, muñequeras y rodilleras para levantar más pesado y con seguridad.",
-            "button_label": "Explorar",
-            "image": "shopify://shop_images/sima-entrenamiento-section1.jpg",
-            "image_position": "center"
-          }
-        },
-        "accesorios_hidratacion": {
-          "type": "panel",
-          "settings": {
-            "parent": "accesorios",
-            "collection": "accesorios-hidratacion",
-            "title": "Hidratación",
-            "text": "Termos Stanley y Owala que te acompañan del gimnasio a la oficina.",
-            "button_label": "Explorar",
-            "image": "shopify://shop_images/sima-explora-hidratacion.webp",
-            "image_position": "center"
-          }
-        }
-      },
-      "block_order": [
-        "accesorios_entrenamiento",
-        "accesorios_hidratacion"
-      ],
-      "name": "SIMA — Explora",
-      "settings": {}
-    },
-    "sima_destacado": {
-      "type": "sima-destacado",
-      "blocks": {
-        "airpods": {
-          "type": "escena",
-          "settings": {
-            "product": "airpods-pro-3",
-            "cutout": "shopify://shop_images/sima-tech-destacado2-sin-fondo.png",
-            "title": "AirPods",
-            "title_outline": "Pro 3",
-            "text": "Tu música en cada serie, del primer calentamiento al último kilómetro.",
-            "button_label": "Ver producto",
-            "tone": "crema",
-            "product_size": 62,
-            "product_size_mobile": 84,
-            "product_offset": 0,
-            "product_offset_mobile": 8,
-            "outline_front": true
-          }
-        },
-        "smartwatch": {
-          "type": "escena",
-          "settings": {
-            "product": "smart-watch-serie-11",
-            "cutout": "shopify://shop_images/sima-smartwatch11-destacado-sin-fondo.png",
-            "title": "Smart",
-            "title_outline": "Watch",
-            "text": "Tu ritmo, tus pasos y cada serie, siempre a la vista.",
-            "button_label": "Ver producto",
-            "tone": "blanco",
-            "product_size": 48,
-            "product_size_mobile": 86,
-            "product_offset": 6,
-            "product_offset_mobile": 0,
-            "outline_front": true
-          }
-        },
-        "bose": {
-          "type": "escena",
-          "settings": {
-            "product": "diadema-bose",
-            "cutout": "shopify://shop_images/sima-diadema-bose-negro-destacado-sin-fondo.png",
-            "title": "Diadema",
-            "title_outline": "Bose",
-            "text": "Silencio para concentrarte en cada repetición.",
-            "button_label": "Ver producto",
-            "tone": "oscuro",
-            "product_size": 40,
-            "product_size_mobile": 72,
-            "product_offset": 0,
-            "product_offset_mobile": 6,
-            "outline_front": true
-          }
-        },
-        "powerbeats": {
-          "type": "escena",
-          "settings": {
-            "product": "powerbeats",
-            "cutout": "shopify://shop_images/sima-powerbeats-destacado-sin-fondo1.png",
-            "title": "Power",
-            "title_outline": "Beats",
-            "text": "Ajuste firme para correr, saltar y no parar.",
-            "button_label": "Ver producto",
-            "tone": "oscuro",
-            "product_size": 44,
-            "product_size_mobile": 80,
-            "product_offset": 0,
-            "product_offset_mobile": 6,
-            "outline_front": true
-          }
-        }
-      },
-      "block_order": [
-        "smartwatch",
-        "bose",
-        "airpods",
-        "powerbeats"
-      ],
-      "settings": {
-        "parent": "tecnologia",
-        "product": "airpods-pro-3",
-        "layout": "escena",
-        "cutout": "shopify://shop_images/sima-tech-destacado2-sin-fondo.png",
-        "product_size": 62,
-        "product_size_mobile": 84,
-        "product_offset": 0,
-        "product_offset_mobile": 8,
-        "line_gap": 10,
-        "space_top": 80,
-        "space_top_mobile": 28,
-        "space_title": 60,
-        "transition": "anim",
-        "outline_front": true,
-        "image": "shopify://shop_images/sima-tech-destacado2.jpg",
-        "image_position": "",
-        "ratio": "4 / 5",
-        "tone": "blanco",
-        "reverse": false,
-        "eyebrow": "Destacado",
-        "title": "AirPods",
-        "title_outline": "Pro 3",
-        "text": "Tu música en cada serie, del primer calentamiento al último kilómetro.",
-        "button_label": "Ver producto",
-        "caption": "SIMA Tech",
-        "note": "",
-        "stage_width": 80
-      }
-    },
     "sima_vendidos": {
       "type": "sima-vendidos",
       "blocks": {
@@ -749,6 +606,7 @@
           "settings": {
             "handle": "hombre",
             "tone": "dark",
+            "fit": "cover",
             "product_1": "sudadera-antifluido-cargo",
             "product_2": "conjunto-corto-algodon-nike",
             "product_3": "conjunto-deportivo-dri-fit-nike-1",
@@ -764,6 +622,7 @@
           "settings": {
             "handle": "mujer",
             "tone": "light",
+            "fit": "cover",
             "product_1": "pantaloneta-running-nike-plisada",
             "product_2": "chaqueta-dri-fit",
             "product_3": "sudadera-fit",
@@ -779,6 +638,7 @@
           "settings": {
             "handle": "zapatos",
             "tone": "dark",
+            "fit": "cover",
             "product_1": "adidas-samba-unisex",
             "product_2": "salomon-hombre",
             "product_3": "adidas-adizero-dropset-hombre",
@@ -816,6 +676,309 @@
       "settings": {
         "heading": "Más vendidos",
         "eyebrow": "Best sellers"
+      }
+    },
+    "sima_explora": {
+      "type": "sima-explora",
+      "blocks": {
+        "accesorios_entrenamiento": {
+          "type": "panel",
+          "settings": {
+            "parent": "accesorios",
+            "collection": "accesorios-entrenamiento",
+            "title": "Entrenamiento",
+            "text": "Straps, calleras, muñequeras y rodilleras para levantar más pesado y con seguridad.",
+            "button_label": "Explorar",
+            "image": "shopify://shop_images/sima-entrenamiento-section1.jpg",
+            "image_position": "center"
+          }
+        },
+        "accesorios_hidratacion": {
+          "type": "panel",
+          "settings": {
+            "parent": "accesorios",
+            "collection": "accesorios-hidratacion",
+            "title": "Hidratación",
+            "text": "Termos Stanley y Owala que te acompañan del gimnasio a la oficina.",
+            "button_label": "Explorar",
+            "image": "shopify://shop_images/sima-explora-hidratacion.webp",
+            "image_position": "center"
+          }
+        }
+      },
+      "block_order": [
+        "accesorios_entrenamiento",
+        "accesorios_hidratacion"
+      ],
+      "name": "SIMA — Explora",
+      "settings": {}
+    },
+    "sima_audiencia": {
+      "type": "sima-audiencia",
+      "blocks": {
+        "panel_hombre": {
+          "type": "panel",
+          "settings": {
+            "collection": "zapatos-hombre",
+            "title": "Hombre",
+            "word": "Hombre",
+            "word_style": "auto",
+            "image": "shopify://shop_images/sima-zapatillas-hombre1.jpg",
+            "image_position": "center",
+            "image_position_mobile": ""
+          }
+        },
+        "panel_mujer": {
+          "type": "panel",
+          "settings": {
+            "collection": "zapatos-mujer",
+            "title": "Mujer",
+            "word": "Mujer",
+            "word_style": "auto",
+            "image": "shopify://shop_images/IMG_5319.jpg",
+            "image_position": "center",
+            "image_position_mobile": ""
+          }
+        }
+      },
+      "block_order": [
+        "panel_hombre",
+        "panel_mujer"
+      ],
+      "settings": {
+        "parent": "zapatos",
+        "eyebrow": "Hecho para tu ritmo",
+        "unit": "modelos",
+        "extra_collection": "zapatos-unisex",
+        "extra_label": "Ver unisex"
+      }
+    },
+    "sima_disciplinas": {
+      "type": "sima-disciplinas",
+      "blocks": {
+        "d_running": {
+          "type": "disciplina",
+          "settings": {
+            "label": "Running",
+            "image": "shopify://shop_images/sima-running.jpg",
+            "image_position": "center",
+            "image_position_mobile": "",
+            "count_collection": "zapatos-running",
+            "filter_value": "",
+            "link": ""
+          }
+        },
+        "d_hiking": {
+          "type": "disciplina",
+          "settings": {
+            "label": "Hiking",
+            "image": "shopify://shop_images/sima-hiking.jpg",
+            "image_position": "center",
+            "image_position_mobile": "",
+            "count_collection": "zapatos-hiking",
+            "filter_value": "",
+            "link": ""
+          }
+        },
+        "d_training": {
+          "type": "disciplina",
+          "settings": {
+            "label": "Training",
+            "image": "shopify://shop_images/sima-training.jpg",
+            "image_position": "center",
+            "image_position_mobile": "",
+            "count_collection": "zapatos-training",
+            "filter_value": "",
+            "link": ""
+          }
+        },
+        "d_basketball": {
+          "type": "disciplina",
+          "settings": {
+            "label": "Basketball",
+            "image": "shopify://shop_images/sima-basketball.jpg",
+            "image_position": "center",
+            "image_position_mobile": "",
+            "count_collection": "zapatos-basketball",
+            "filter_value": "",
+            "link": ""
+          }
+        },
+        "d_classic": {
+          "type": "disciplina",
+          "settings": {
+            "label": "Classic",
+            "image": "shopify://shop_images/sima-classic.jpg",
+            "image_position": "center",
+            "image_position_mobile": "",
+            "count_collection": "zapatos-classic",
+            "filter_value": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "d_running",
+        "d_hiking",
+        "d_training",
+        "d_basketball",
+        "d_classic"
+      ],
+      "settings": {
+        "parent": "zapatos",
+        "eyebrow": "Por disciplina"
+      }
+    },
+    "sima_destacado": {
+      "type": "sima-destacado",
+      "blocks": {
+        "smartwatch": {
+          "type": "escena",
+          "settings": {
+            "product": "smart-watch-serie-11",
+            "cutout": "shopify://shop_images/sima-smartwatch11-destacado-sin-fondo.png",
+            "title": "Smart",
+            "title_outline": "Watch",
+            "text": "Tu ritmo, tus pasos y cada serie, siempre a la vista.",
+            "button_label": "Ver producto",
+            "tone": "blanco",
+            "product_size": 48,
+            "product_size_mobile": 86,
+            "product_offset": 6,
+            "product_offset_mobile": 0,
+            "outline_front": true
+          }
+        },
+        "bose": {
+          "type": "escena",
+          "settings": {
+            "product": "diadema-bose",
+            "cutout": "shopify://shop_images/sima-diadema-bose-negro-destacado-sin-fondo.png",
+            "title": "Diadema",
+            "title_outline": "Bose",
+            "text": "Silencio para concentrarte en cada repetición.",
+            "button_label": "Ver producto",
+            "tone": "oscuro",
+            "product_size": 40,
+            "product_size_mobile": 72,
+            "product_offset": 0,
+            "product_offset_mobile": 6,
+            "outline_front": true
+          }
+        },
+        "airpods": {
+          "type": "escena",
+          "settings": {
+            "product": "airpods-pro-3",
+            "cutout": "shopify://shop_images/sima-tech-destacado2-sin-fondo.png",
+            "title": "AirPods",
+            "title_outline": "Pro 3",
+            "text": "Tu música en cada serie, del primer calentamiento al último kilómetro.",
+            "button_label": "Ver producto",
+            "tone": "crema",
+            "product_size": 62,
+            "product_size_mobile": 84,
+            "product_offset": 0,
+            "product_offset_mobile": 8,
+            "outline_front": true
+          }
+        },
+        "powerbeats": {
+          "type": "escena",
+          "settings": {
+            "product": "powerbeats",
+            "cutout": "shopify://shop_images/sima-powerbeats-destacado-sin-fondo1.png",
+            "title": "Power",
+            "title_outline": "Beats",
+            "text": "Ajuste firme para correr, saltar y no parar.",
+            "button_label": "Ver producto",
+            "tone": "oscuro",
+            "product_size": 44,
+            "product_size_mobile": 80,
+            "product_offset": 0,
+            "product_offset_mobile": 6,
+            "outline_front": true
+          }
+        }
+      },
+      "block_order": [
+        "smartwatch",
+        "bose",
+        "airpods",
+        "powerbeats"
+      ],
+      "settings": {
+        "parent": "tecnologia",
+        "product": "airpods-pro-3",
+        "layout": "escena",
+        "cutout": "shopify://shop_images/sima-tech-destacado2-sin-fondo.png",
+        "product_size": 62,
+        "product_size_mobile": 84,
+        "product_offset": 0,
+        "product_offset_mobile": 8,
+        "line_gap": 10,
+        "stage_width": 80,
+        "space_top": 80,
+        "space_top_mobile": 28,
+        "space_title": 60,
+        "transition": "anim",
+        "outline_front": true,
+        "image": "shopify://shop_images/sima-tech-destacado2.jpg",
+        "image_position": "",
+        "ratio": "4 / 5",
+        "tone": "blanco",
+        "reverse": false,
+        "eyebrow": "Destacado",
+        "title": "AirPods",
+        "title_outline": "Pro 3",
+        "text": "Tu música en cada serie, del primer calentamiento al último kilómetro.",
+        "button_label": "Ver producto",
+        "caption": "SIMA Tech",
+        "note": ""
+      }
+    },
+    "sima_objetivos": {
+      "type": "sima-objetivos",
+      "blocks": {
+        "objetivo_1": {
+          "type": "objetivo",
+          "settings": {
+            "collection": "suplementos-proteina",
+            "title": "Músculo",
+            "text": "Proteína · whey, isolate y vegana",
+            "link_label": "Ver proteínas"
+          }
+        },
+        "objetivo_2": {
+          "type": "objetivo",
+          "settings": {
+            "collection": "suplementos-creatinas",
+            "title": "Fuerza",
+            "text": "Creatina · polvo, cápsulas y gomitas",
+            "link_label": "Ver creatinas"
+          }
+        },
+        "objetivo_3": {
+          "type": "objetivo",
+          "settings": {
+            "collection": "suplementos-aminoacidos",
+            "title": "Recuperación",
+            "text": "Aminoácidos · BCAA, EAA y electrolitos",
+            "link_label": "Ver aminoácidos"
+          }
+        }
+      },
+      "block_order": [
+        "objetivo_1",
+        "objetivo_2",
+        "objetivo_3"
+      ],
+      "settings": {
+        "parent": "suplementos",
+        "eyebrow": "Por objetivo",
+        "heading": "¿Qué buscas?",
+        "text": "Elige tu objetivo y te mostramos lo que necesitas, sin tener que conocer cada fórmula.",
+        "unit": "productos"
       }
     },
     "sima_grilla": {
@@ -1042,166 +1205,6 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 0,
         "padding-block-end": 32
-      }
-    },
-    "sima_audiencia": {
-      "type": "sima-audiencia",
-      "blocks": {
-        "panel_hombre": {
-          "type": "panel",
-          "settings": {
-            "collection": "zapatos-hombre",
-            "title": "Hombre",
-            "word": "Hombre",
-            "word_style": "auto",
-            "image": "shopify://shop_images/sima-zapatillas-hombre1.jpg",
-            "image_position": "center",
-            "image_position_mobile": ""
-          }
-        },
-        "panel_mujer": {
-          "type": "panel",
-          "settings": {
-            "collection": "zapatos-mujer",
-            "title": "Mujer",
-            "word": "Mujer",
-            "word_style": "auto",
-            "image": "shopify://shop_images/IMG_5319.jpg",
-            "image_position": "center",
-            "image_position_mobile": ""
-          }
-        }
-      },
-      "block_order": [
-        "panel_hombre",
-        "panel_mujer"
-      ],
-      "settings": {
-        "parent": "zapatos",
-        "eyebrow": "Hecho para tu ritmo",
-        "unit": "modelos",
-        "extra_collection": "zapatos-unisex",
-        "extra_label": "Ver unisex"
-      }
-    },
-    "sima_disciplinas": {
-      "type": "sima-disciplinas",
-      "blocks": {
-        "d_running": {
-          "type": "disciplina",
-          "settings": {
-            "label": "Running",
-            "image": "shopify://shop_images/sima-running.jpg",
-            "image_position": "center",
-            "image_position_mobile": "",
-            "count_collection": "zapatos-running",
-            "filter_value": "",
-            "link": ""
-          }
-        },
-        "d_hiking": {
-          "type": "disciplina",
-          "settings": {
-            "label": "Hiking",
-            "image": "shopify://shop_images/sima-hiking.jpg",
-            "image_position": "center",
-            "image_position_mobile": "",
-            "count_collection": "zapatos-hiking",
-            "filter_value": "",
-            "link": ""
-          }
-        },
-        "d_training": {
-          "type": "disciplina",
-          "settings": {
-            "label": "Training",
-            "image": "shopify://shop_images/sima-training.jpg",
-            "image_position": "center",
-            "image_position_mobile": "",
-            "count_collection": "zapatos-training",
-            "filter_value": "",
-            "link": ""
-          }
-        },
-        "d_basketball": {
-          "type": "disciplina",
-          "settings": {
-            "label": "Basketball",
-            "image": "shopify://shop_images/sima-basketball.jpg",
-            "image_position": "center",
-            "image_position_mobile": "",
-            "count_collection": "zapatos-basketball",
-            "filter_value": "",
-            "link": ""
-          }
-        },
-        "d_classic": {
-          "type": "disciplina",
-          "settings": {
-            "label": "Classic",
-            "image": "shopify://shop_images/sima-classic.jpg",
-            "image_position": "center",
-            "image_position_mobile": "",
-            "count_collection": "zapatos-classic",
-            "filter_value": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "d_running",
-        "d_hiking",
-        "d_training",
-        "d_basketball",
-        "d_classic"
-      ],
-      "settings": {
-        "parent": "zapatos",
-        "eyebrow": "Por disciplina"
-      }
-    },
-    "sima_objetivos": {
-      "type": "sima-objetivos",
-      "blocks": {
-        "objetivo_1": {
-          "type": "objetivo",
-          "settings": {
-            "collection": "suplementos-proteina",
-            "title": "Músculo",
-            "text": "Proteína · whey, isolate y vegana",
-            "link_label": "Ver proteínas"
-          }
-        },
-        "objetivo_2": {
-          "type": "objetivo",
-          "settings": {
-            "collection": "suplementos-creatinas",
-            "title": "Fuerza",
-            "text": "Creatina · polvo, cápsulas y gomitas",
-            "link_label": "Ver creatinas"
-          }
-        },
-        "objetivo_3": {
-          "type": "objetivo",
-          "settings": {
-            "collection": "suplementos-aminoacidos",
-            "title": "Recuperación",
-            "text": "Aminoácidos · BCAA, EAA y electrolitos",
-            "link_label": "Ver aminoácidos"
-          }
-        }
-      },
-      "block_order": [
-        "objetivo_1",
-        "objetivo_2",
-        "objetivo_3"
-      ],
-      "settings": {
-        "parent": "suplementos",
-        "eyebrow": "Por objetivo",
-        "heading": "¿Qué buscas?",
-        "text": "Elige tu objetivo y te mostramos lo que necesitas, sin tener que conocer cada fórmula.",
-        "unit": "productos"
       }
     }
   },
