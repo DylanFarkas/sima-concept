@@ -81,9 +81,9 @@
     </div>
   </div>
 
-  <p class="sima-trazo__word" aria-hidden="true">
-    <span>S</span><span>I</span><span>M</span><span>A</span>
-  </p>
+  <div class="sima-trazo__word" aria-hidden="true">
+    {%- render 'sima-wordmark' -%}
+  </div>
 
   <div class="sima-trazo__legal">
     <div class="sima-trazo__brand">
@@ -116,6 +116,31 @@
             const scroller = document.querySelector('.page-wrapper');
             if (scroller) scroller.scrollTo({ top: 0, behavior });
             else window.scrollTo({ top: 0, behavior });
+          });
+
+          this.setupWordmark();
+        }
+
+        /* Light around the S of the wordmark: on while the mouse is over it; a tap shows it for a moment. */
+        setupWordmark() {
+          const s = this.querySelector('[data-sima-s]');
+          if (!s || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          let timer;
+          const light = () => {
+            clearTimeout(timer);
+            s.classList.remove('is-lit');
+            void s.getBoundingClientRect();
+            s.classList.add('is-lit');
+          };
+          s.addEventListener('pointerenter', (event) => {
+            if (event.pointerType === 'mouse') light();
+          });
+          s.addEventListener('pointerleave', (event) => {
+            if (event.pointerType === 'mouse') s.classList.remove('is-lit');
+          });
+          s.addEventListener('click', () => {
+            light();
+            timer = setTimeout(() => s.classList.remove('is-lit'), 2200);
           });
         }
       }
@@ -267,18 +292,51 @@
   }
 
   .sima-trazo__word {
-    display: flex;
-    justify-content: space-between;
     /* margin-block only: "margin: 0" was cancelling the margin-inline: auto that centres it. */
     margin-block: 0;
     padding-top: 2.5rem;
     padding-bottom: 1.5rem;
-    font-family: var(--font-body--family);
-    font-size: min(34vw, 34rem);
-    font-weight: 700;
-    line-height: 0.8;
-    letter-spacing: -0.04em;
-    text-transform: uppercase;
+  }
+
+  .sima-trazo__wordmark {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* The S dims and a light runs once around its outline, which then stays lit until the pointer leaves. */
+  .sima-wm__s {
+    cursor: pointer;
+  }
+
+  .sima-wm__s > :not(.sima-wm__hit) {
+    pointer-events: none;
+  }
+
+  .sima-wm__base {
+    transition: fill 0.3s ease;
+  }
+
+  .sima-wm__s.is-lit .sima-wm__base {
+    fill: #3a3a3a;
+  }
+
+  .sima-wm__comet path {
+    opacity: 0;
+    stroke-dasharray: 0.14 0.86;
+    stroke-dashoffset: 0;
+  }
+
+  .sima-wm__s.is-lit .sima-wm__comet path {
+    opacity: 1;
+    animation: sima-wm-comet 1.4s cubic-bezier(0.5, 0, 0.3, 1) forwards;
+  }
+
+  @keyframes sima-wm-comet {
+    0% { stroke-dashoffset: 0; }
+    85% { stroke-dasharray: 0.14 0.86; }
+    100% { stroke-dashoffset: -1; stroke-dasharray: 1 0; }
   }
 
   .sima-trazo__legal {
